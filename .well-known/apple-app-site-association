@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["75G67SUSWS.app.syncgather.mobile"],
+        "components": [
+          { "/": "/j/*", "comment": "Invite links open the iOS app (same as Android's assetlinks.json)" }
+        ]
+      }
+    ]
+  }
+}
