@@ -7,16 +7,7 @@
   --logo-start:#0C1838;--logo-mid:#0066FE;--logo-end:#0088FF;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E1015;--sheet:#171A21;--ink:#F2F4F7;--muted:#8C93A3;--line:#262A33;--soft:#1F232C;--shadow:rgba(0,0,0,.5);
-  --btn:#F2F4F7;--btn-ink:#0E1015;--brand:#4D9BFF;--ok:#4ADE80;--err:#F87171;--hue:#172741;
-  --logo-start:#7FB2FF;--logo-mid:#4D9BFF;--logo-end:#3FA2FF;color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#0E1015;--sheet:#171A21;--ink:#F2F4F7;--muted:#8C93A3;--line:#262A33;--soft:#1F232C;--shadow:rgba(0,0,0,.5);
-  --btn:#F2F4F7;--btn-ink:#0E1015;--brand:#4D9BFF;--ok:#4ADE80;--err:#F87171;--hue:#172741;
-  --logo-start:#7FB2FF;--logo-mid:#4D9BFF;--logo-end:#3FA2FF;color-scheme:dark;
-}
+/* light only (2026-12-05): no dark mode on the site */
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--brand)}

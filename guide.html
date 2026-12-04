@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F3EF"><link rel="icon" href="/assets/img/logo.png">
+<meta name="description" content="המדריך המלא ל-SyncGo: יצירת אירוע, הזמנת חברים, חלוקת הוצאות, ציוד וקניות, מסלול, אלבומים ועוד.">
+<title>מדריך למשתמש | SyncGo</title>
+<link rel="stylesheet" href="/assets/css/pages.css?v=20261205"><link rel="stylesheet" href="/assets/css/guide.css?v=20261205"></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.2-2.7M16.8 11.2a10 10 0 0 1 2.2 1.7M12 20h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+</svg>
+
+<header><div class="bar"><a class="brand" href="/"><svg viewBox="28 30 152 132" aria-hidden="true"><defs><linearGradient id="lg" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--logo-start)"/><stop offset="60%" stop-color="var(--logo-mid)"/><stop offset="100%" stop-color="var(--logo-end)"/></linearGradient></defs><path class="r" d="M 40,150 C 130,150 130,105 100,95 C 70,85 70,50 150,50" stroke="url(#lg)"/><circle class="d" cx="40" cy="150" r="9"/><polygon class="a" points="142,38 168,50 142,62"/></svg><span dir="ltr">Sync<b>Go</b></span></a><button id="lang" type="button">English</button></div></header>
+
+<main>
+<!-- ====================================================================== HEBREW -->
+<section lang-block="he" dir="rtl">
+  <div class="g-hero">
+    <div>
+      <span class="eb">מדריך למשתמש</span>
+      <h1>כל מה שאפשר לעשות <span class="nw">ב-SyncGo</span></h1>
+      <p>מהרגע שמתקינים ועד שסוגרים את החשבון האחרון אחרי הטיול. צעד אחרי צעד, עם המסכים האמיתיים של האפליקציה.</p>
+      <div class="chips"><span>טיולים</span><span>חגיגות</span><span>בילויים ומפגשים</span><span>ספורט ופעילות</span></div>
+    </div>
+    <div class="objs" aria-hidden="true">
+      <img class="o1" src="/assets/img/objects/tent.webp" alt="" width="400" height="400">
+      <img class="o2" src="/assets/img/objects/cake.webp" alt="" width="400" height="400">
+      <img class="o3" src="/assets/img/objects/grill.webp" alt="" width="400" height="400">
+      <img class="o4" src="/assets/img/objects/soccer.webp" alt="" width="400" height="400">
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="תוכן העניינים">
+      <h2>תוכן העניינים</h2>
+      <ol>
+        <li><a href="#he-start">התחלה וכניסה</a></li>
+        <li><a href="#he-home">מסך הבית</a></li>
+        <li><a href="#he-create">יצירת אירוע</a></li>
+        <li><a href="#he-types">סוגי אירועים וכלים</a></li>
+        <li><a href="#he-invite">הזמנת חברים</a></li>
+        <li><a href="#he-hub">מסך האירוע</a></li>
+        <li><a href="#he-expenses">הוצאות</a></li>
+        <li><a href="#he-settle">מי חייב למי וסגירת חוב</a></li>
+        <li><a href="#he-family">חלוקה לפי משפחות</a></li>
+        <li><a href="#he-activity">פעילות ושחזור</a></li>
+        <li><a href="#he-gear">ציוד וקניות</a></li>
+        <li><a href="#he-route">מסלול</a></li>
+        <li><a href="#he-albums">אלבומים</a></li>
+        <li><a href="#he-currency">מחשבון מטבע</a></li>
+        <li><a href="#he-diet">תזונה ואלרגיות</a></li>
+        <li><a href="#he-copy">העתקה וסיכום PDF</a></li>
+        <li><a href="#he-notif">התראות</a></li>
+        <li><a href="#he-offline">בלי אינטרנט</a></li>
+        <li><a href="#he-settings">הגדרות וחשבון</a></li>
+      </ol>
+      <div class="help">לא מצאתם תשובה? <a href="contact.html">כתבו לנו</a> ונחזור אליכם.</div>
+    </aside>
+
+    <article>
+      <!-- 1 -->
+      <section class="g" id="he-start">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-phone"/></svg></span><div><span class="k">פרק 1</span><h2>התחלה וכניסה</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">ההרשמה לוקחת פחות מדקה, ואין סיסמה לזכור.</p>
+            <ol class="steps">
+              <li>מתקינים את SyncGo מ-Google Play. גרסת האייפון תגיע בקרוב ל-App Store.</li>
+              <li>במסך הפתיחה בוחרים איך להיכנס: <b class="ui">המשך עם Google</b>, <b class="ui">המשך עם Apple</b> (באייפון), או אימייל. באימייל לוחצים <b class="ui">שליחת קוד</b> ומקלידים את הקוד שמגיע לתיבה.</li>
+              <li>ממלאים שם. השם הזה הוא מה שהחברים יראו באירועים.</li>
+              <li>האפליקציה מבקשת שתי הרשאות, ושתיהן לא חובה: <b>אנשי קשר</b>, כדי למצוא חברים שכבר משתמשים ב-SyncGo, ו<b>התראות</b>, כדי לדעת כשמישהו מוסיף הוצאה או משבץ אתכם לפריט.</li>
+            </ol>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>מספרי הטלפון מאנשי הקשר משמשים רק כדי למצוא חברים, ולא נשמרים אצלנו. אפשר לכבות את זה בכל רגע בהגדרות, תחת <b class="ui">התאמה מאנשי הקשר</b>.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/11-sign-in.webp" width="600" height="1200" alt="מסך הכניסה ל-SyncGo" loading="lazy"></div></div><figcaption>מסך הכניסה</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="g" id="he-home">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-home"/></svg></span><div><span class="k">פרק 2</span><h2>מסך הבית</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">כל האירועים שלכם במקום אחד, עם המאזן שלכם בכל אחד: כמה מגיע לכם וכמה אתם חייבים.</p>
+            <h3>סינון</h3>
+            <p>הצ'יפים למעלה מסננים: <b class="ui">הכול</b>, <b class="ui">בארץ</b>, <b class="ui">חו״ל</b> ו<b class="ui">הסתיימו</b>. לחיצה ארוכה על צ'יפ קובעת אותו כמסך שהאפליקציה תיפתח עליו.</p>
+            <h3>חיפוש</h3>
+            <p>לוחצים על סמל החיפוש ומקלידים שם של אירוע או של משתתף. החיפוש עובר על כל האירועים שלכם, גם אלה שלא מוצגים כרגע. בלי חיבור לאינטרנט הוא מחפש רק באירועים שכבר שמורים בטלפון.</p>
+            <h3>נעיצת אירוע למעלה</h3>
+            <p>מחליקים על כרטיס של אירוע או לוחצים עליו לחיצה ארוכה, ובוחרים <b class="ui">נעיצה בראש הרשימה</b>. האירוע הנעוץ יופיע תמיד ראשון. אפשר לנעוץ אירוע אחד, והנעיצה יורדת לבד יומיים אחרי שהאירוע נגמר.</p>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>בראש המסך יש גם את הפעמון (ההתראות) ואת גלגל השיניים (ההגדרות). אירוע חדש פותחים בכפתור הפלוס.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/01-trips.webp" width="600" height="1200" alt="מסך הבית עם רשימת האירועים והמאזן בכל אירוע" loading="lazy"></div></div><figcaption>מסך הבית</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="g" id="he-create">
+        <div class="g-head"><span class="tile t-exp"><svg class="i"><use href="#i-plus"/></svg></span><div><span class="k">פרק 3</span><h2>יצירת אירוע</h2></div></div>
+        <div class="g-body solo">
+          <div>
+            <p class="lead">טיול, יום הולדת, על האש או משחק כדורגל עם החבר'ה. ככה פותחים אירוע.</p>
+            <ol class="steps">
+              <li>במסך הבית לוחצים על הפלוס: <b class="ui">אירוע חדש</b>.</li>
+              <li><b>סוג האירוע:</b> בוחרים קטגוריה ואז את הסוג (למשל חגיגות ← יום הולדת). הסוג קובע את התמונה, את הצבע ואת הכלים שהאירוע נפתח איתם. כל האפשרויות בפרק הבא.</li>
+              <li><b>שם ותאריכים:</b> נותנים שם ובוחרים תאריך התחלה וסיום באותו לוח שנה. לחיצה על שם החודש פותחת בחירה מהירה של חודש ושנה, ו<b class="ui">היום</b> מחזיר לחודש הנוכחי.</li>
+              <li><b>בארץ או בחו״ל?</b> באירוע בארץ בוחרים מטבע אחד. בחו״ל בוחרים גם את המטבע במקום וגם את מטבע ההתחשבנות, ואז אפשר להוסיף הוצאות בשניהם.</li>
+              <li><b>חלוקת הוצאות:</b> אם באות משפחות, מדליקים <b class="ui">חלוקה לפי משפחות</b> (הסבר בפרק 9).</li>
+              <li><b>מי בא?</b> בוחרים אנשים מאנשי הקשר ומאירועים קודמים. מי שעוד לא ב-SyncGo יצטרף עם קישור הזמנה (פרק 5). קבוצה שחוזרת על עצמה, כמו המשפחה או החבר'ה מהעבודה, שומרים בלחיצה על <b class="ui">שמירה כקבוצה</b>, ובפעם הבאה בוחרים אותה מ<b class="ui">הקבוצות שלי</b>.</li>
+              <li>לוחצים <b class="ui">יצירת האירוע</b>, וכל המשתתפים רואים אותו מיד.</li>
+            </ol>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>הקבוצות שלכם פרטיות. אף אחד אחר לא רואה אותן. את כל הפרטים אפשר לשנות אחר כך דרך <b class="ui">⋯</b> ← <b class="ui">עריכת האירוע</b>.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="g" id="he-types">
+        <div class="g-head"><span class="tile t-pdf"><svg class="i"><use href="#i-grid"/></svg></span><div><span class="k">פרק 4</span><h2>סוגי אירועים וכלים</h2></div></div>
+        <p class="lead">ארבע קטגוריות ו-16 סוגים. כל סוג נפתח עם הכלים שמתאימים לו.</p>
+        <div class="cats">
+          <div class="cat c1"><header><img src="/assets/img/objects/tent.webp" alt="" width="400" height="400" loading="lazy"><div><b>טיולים</b><small>בארץ או בחו״ל</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/tent.webp" alt="" loading="lazy">טיול / קמפינג</span><span><img src="/assets/img/objects/plane.webp" alt="" loading="lazy">טיסה</span><span><img src="/assets/img/objects/skis.webp" alt="" loading="lazy">חופשת סקי</span><span><img src="/assets/img/objects/heart.webp" alt="" loading="lazy">ירח דבש</span></div></div>
+          <div class="cat c2"><header><img src="/assets/img/objects/cake.webp" alt="" width="400" height="400" loading="lazy"><div><b>חגיגות</b><small>ימים שחוגגים יחד</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/cake.webp" alt="" loading="lazy">יום הולדת</span><span><img src="/assets/img/objects/rings.webp" alt="" loading="lazy">חתונה</span><span><img src="/assets/img/objects/bottle_pop.webp" alt="" loading="lazy">מסיבת רווקים</span><span><img src="/assets/img/objects/cocktail.webp" alt="" loading="lazy">מסיבת רווקות</span><span><img src="/assets/img/objects/pomegranate.webp" alt="" loading="lazy">ארוחת חג</span><span><img src="/assets/img/objects/laptop.webp" alt="" loading="lazy">אירוע חברה</span></div></div>
+          <div class="cat c3"><header><img src="/assets/img/objects/grill.webp" alt="" width="400" height="400" loading="lazy"><div><b>בילויים ומפגשים</b><small>אוכל טוב וחברים</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/grill.webp" alt="" loading="lazy">על האש</span><span><img src="/assets/img/objects/picnic.webp" alt="" loading="lazy">פיקניק</span><span><img src="/assets/img/objects/coffee.webp" alt="" loading="lazy">מפגש חברים</span></div></div>
+          <div class="cat c4"><header><img src="/assets/img/objects/soccer.webp" alt="" width="400" height="400" loading="lazy"><div><b>ספורט ופעילות</b><small>משחקים וימי ספורט</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/soccer.webp" alt="" loading="lazy">כדורגל</span><span><img src="/assets/img/objects/basketball.webp" alt="" loading="lazy">כדורסל</span><span><img src="/assets/img/objects/trophy.webp" alt="" loading="lazy">יום ספורט</span></div></div>
+        </div>
+        <h3>הכלים שבאירוע</h3>
+        <div class="tools">
+          <div class="tool"><span class="tile t-exp"><svg class="i"><use href="#i-coin"/></svg></span><div><b>הוצאות ותקציב</b><small>מי שילם, מי חייב למי</small></div></div>
+          <div class="tool"><span class="tile t-gear"><svg class="i"><use href="#i-bag"/></svg></span><div><b>ציוד וקניות</b><small>מי מביא מה, מה קונים</small></div></div>
+          <div class="tool"><span class="tile t-route"><svg class="i"><use href="#i-map"/></svg></span><div><b>מסלול</b><small>ימים, עצירות וניווט</small></div></div>
+          <div class="tool"><span class="tile t-album"><svg class="i"><use href="#i-image"/></svg></span><div><b>אלבומים</b><small>קישורים לאלבומים משותפים</small></div></div>
+          <div class="tool"><span class="tile t-mem"><svg class="i"><use href="#i-globe"/></svg></span><div><b>מחשבון מטבע</b><small>רק באירוע בחו״ל</small></div></div>
+          <div class="tool"><span class="tile t-gear"><svg class="i"><use href="#i-heart"/></svg></span><div><b>תזונה ואלרגיות</b><small>העדפות ואלרגיות של כל משפחה</small></div></div>
+        </div>
+        <p>משתתפים וסיכום PDF מופיעים בכל אירוע. כלי שלא מתאים לסוג נפתח כבוי. למשל ביום הולדת אין מסלול, ובכדורגל אין מסלול ואין תזונה. יוצר האירוע יכול להדליק ולכבות כל כלי דרך <b class="ui">⋯</b> ← <b class="ui">כלים באירוע</b>, וזה חל על כל המשתתפים.</p>
+        <div class="tip green"><svg class="i"><use href="#i-bulb"/></svg><div>כיבוי כלי לא מוחק שום דבר. הוא רק מסתיר אותו ומפסיק את ההתראות שלו. הדלקה מחזירה את כל מה שהיה בו. את <b>הוצאות</b> אפשר לכבות רק כל עוד אין באירוע הוצאות.</div></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="g" id="he-invite">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-link"/></svg></span><div><span class="k">פרק 5</span><h2>הזמנת חברים</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">שתי דרכים: להוסיף מי שכבר ב-SyncGo, או לשלוח קישור שכל אחד יכול להצטרף דרכו.</p>
+            <h3>הוספה ישירה</h3>
+            <ol class="steps">
+              <li>במסך האירוע נכנסים לכרטיס <b class="ui">משתתפים</b>.</li>
+              <li>לוחצים <b class="ui">הוספת אנשים</b> ומסמנים אנשים מאנשי הקשר או מאירועים קודמים.</li>
+              <li>לוחצים <b class="ui">הוספה לאירוע</b>.</li>
+            </ol>
+            <h3>קישור הזמנה</h3>
+            <ol class="steps">
+              <li>במסך המשתתפים לוחצים <b class="ui">קישור הזמנה</b>, או דרך <b class="ui">⋯</b> ← <b class="ui">שיתוף האירוע</b>.</li>
+              <li>שולחים את הקישור בוואטסאפ, בהודעה או במייל.</li>
+              <li>מי שפותח את הקישור מגיע ישר לאירוע ולוחץ <b class="ui">הצטרפות לאירוע</b>. מי שעוד אין לו את האפליקציה מקבל דף עם קישור להורדה, ואחרי ההתחברות ההצטרפות ממשיכה לבד.</li>
+            </ol>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>כל משתתף מקבל צבע משלו, וכך רואים מי מביא מה ומי שילם. כל אחד יכול לבחור את הצבע שלו בהגדרות.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/03-members.webp" width="600" height="1200" alt="מסך המשתתפים באירוע, כל אחד בצבע שלו" loading="lazy"></div></div><figcaption>משתתפים</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="g" id="he-hub">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-grid"/></svg></span><div><span class="k">פרק 6</span><h2>מסך האירוע</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">המסך הראשי של כל אירוע: המאזן שלכם, כמה ימים נשארו, וכל הכלים בכרטיסים.</p>
+            <p>לוחצים על כרטיס כדי להיכנס לכלי. בתפריט <b class="ui">⋯</b> שבראש המסך יש:</p>
+            <ul class="dots">
+              <li><b class="ui">עריכת האירוע</b>: שם, תאריכים, סוג, מטבעות ומשתתפים.</li>
+              <li><b class="ui">כלים באירוע</b>: אילו כלים מופיעים. רק ליוצר האירוע.</li>
+              <li><b class="ui">התראות</b>: על מה האירוע הזה ישלח לכם התראות (פרק 17).</li>
+              <li><b class="ui">סיכום PDF</b>: כל האירוע במסמך אחד (פרק 16).</li>
+              <li><b class="ui">עזיבת האירוע</b>: ההוצאות שלכם נשארות, כדי שהחשבון של האחרים לא ישתנה.</li>
+            </ul>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>כל שינוי שמישהו עושה מופיע אצל כולם מיד, בלי לרענן.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/02-trip-hub.webp" width="600" height="1200" alt="מסך האירוע עם כרטיסי הכלים" loading="lazy"></div></div><figcaption>מסך האירוע</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="g" id="he-expenses">
+        <div class="g-head"><span class="tile t-exp"><svg class="i"><use href="#i-coin"/></svg></span><div><span class="k">פרק 7</span><h2>הוצאות</h2></div></div>
+        <div class="g-body two-shots">
+          <div>
+            <p class="lead">רושמים כל הוצאה פעם אחת, והאפליקציה מחשבת לבד את המאזן של כל אחד.</p>
+            <ol class="steps">
+              <li>במסך ההוצאות לוחצים <b class="ui">הוספת הוצאה</b>.</li>
+              <li>כותבים <b>על מה</b> (למשל "סופר לקמפינג"), את <b>הסכום</b> ואת <b>התאריך</b>. באירוע בחו״ל בוחרים גם את מטבע ההוצאה, והיא מומרת לבד למטבע ההתחשבנות.</li>
+              <li>בוחרים <b class="ui">מי שילם?</b></li>
+              <li>בוחרים <b class="ui">איך מתחלקים?</b>
+                <ul class="dots">
+                  <li><b>שווה לכולם</b>: כל המשתתפים באירוע.</li>
+                  <li><b>שווה לחלק</b>: מסמנים רק את מי שהשתתף בהוצאה.</li>
+                  <li><b>סכומים ידניים</b>: קובעים כמה כל אחד חייב.</li>
+                  <li><b>משפחות</b>: מופיע כשחלוקה לפי משפחות דולקת (פרק 9).</li>
+                </ul>
+              </li>
+              <li>לוחצים <b class="ui">הוספה</b>.</li>
+            </ol>
+            <p>כדי לערוך או למחוק הוצאה, מחליקים על השורה שלה ברשימה. אחרי מחיקה החובות של כולם מחושבים מחדש.</p>
+          </div>
+          <div class="shots">
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/04-expenses.webp" width="600" height="1200" alt="מסך ההוצאות עם המאזנים" loading="lazy"></div></div><figcaption>הוצאות ומאזנים</figcaption></figure>
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/05-add-expense.webp" width="600" height="1200" alt="הוספת הוצאה חדשה" loading="lazy"></div></div><figcaption>הוספת הוצאה</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="g" id="he-settle">
+        <div class="g-head"><span class="tile t-exp"><svg class="i"><use href="#i-swap"/></svg></span><div><span class="k">פרק 8</span><h2>מי חייב למי וסגירת חוב</h2></div></div>
+        <p class="lead">בראש מסך ההוצאות רואים בדיוק מי צריך להעביר למי וכמה. האפליקציה מצמצמת את מספר ההעברות למינימום.</p>
+        <ol class="steps">
+          <li>ליד חוב שלכם לוחצים <b class="ui">שילמתי</b>. ליד חוב שמגיע לכם לוחצים <b class="ui">קיבלתי</b>.</li>
+          <li>כותבים <b class="ui">כמה הועבר?</b> אפשר לרשום גם העברה חלקית.</li>
+          <li>בישראל אפשר ללחוץ <b class="ui">פתיחה ב-Bit</b>, להעביר שם, ולחזור לסמן שהתשלום בוצע.</li>
+        </ol>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>SyncGo לא מעבירה כסף. הרישום רק מעדכן את המאזנים אחרי שההעברה נעשתה בפועל (ב-Bit, בהעברה בנקאית או במזומן). תשלום שנרשם בטעות אפשר לבטל, והמאזנים יחזרו למצב שלפניו.</div></div>
+      </section>
+
+      <!-- 9 -->
+      <section class="g" id="he-family">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-users"/></svg></span><div><span class="k">פרק 9</span><h2>חלוקה לפי משפחות</h2></div></div>
+        <p class="lead">כשבאות כמה משפחות, כל משתתף מייצג את המשפחה שלו, וההוצאות מתחלקות לפי מספר האנשים בכל משפחה.</p>
+        <ol class="steps">
+          <li>ביצירת האירוע, או ב<b class="ui">עריכת האירוע</b>, מדליקים <b class="ui">חלוקה לפי משפחות</b>.</li>
+          <li>בוחרים כמה <b class="ui">ילד נחשב</b>: חצי (ברירת המחדל), רבע, שלושה רבעים, כמו מבוגר, או חינם.</li>
+          <li>כל משתתף עונה פעם אחת על <b class="ui">מי מגיע איתך?</b>: כמה מבוגרים וכמה ילדים. יוצר האירוע יכול לעדכן גם בשביל אחרים, מרשימת המשתתפים.</li>
+          <li>בהוספת הוצאה בוחרים <b class="ui">משפחות</b>. להוצאה שרק המבוגרים משתתפים בה, כמו יין או בירה, מסמנים <b class="ui">בלי ילדים</b>.</li>
+        </ol>
+        <table class="mini"><tr><th>דוגמה: הוצאה של 300 ₪</th><th>מבוגרים</th><th>ילדים</th><th>חלקים</th><th>משלמים</th></tr>
+          <tr><td>משפחת כהן</td><td>2</td><td>2</td><td>3</td><td>180 ₪</td></tr>
+          <tr><td>משפחת לוי</td><td>2</td><td>0</td><td>2</td><td>120 ₪</td></tr></table>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>שינוי בהגדרות המשפחה חל רק על הוצאות חדשות. הוצאות קיימות לא משתנות.</div></div>
+      </section>
+
+      <!-- 10 -->
+      <section class="g" id="he-activity">
+        <div class="g-head"><span class="tile t-pdf"><svg class="i"><use href="#i-clock"/></svg></span><div><span class="k">פרק 10</span><h2>פעילות ושחזור</h2></div></div>
+        <p class="lead">יומן של כל מה שקרה בכסף באירוע: מי הוסיף, ערך או מחק הוצאה, ומי רשם או ביטל תשלום.</p>
+        <ol class="steps">
+          <li>במסך ההוצאות לוחצים <b class="ui">פעילות ושחזור</b>.</li>
+          <li>ליד הוצאה שנמחקה או תשלום שבוטל לוחצים <b class="ui">שחזור</b>, והמאזנים מתעדכנים לבד.</li>
+        </ol>
+        <div class="tip green"><svg class="i"><use href="#i-bulb"/></svg><div>אפשר לשחזר עד 90 יום אחרי המחיקה. זה מה שמונע את הוויכוח "מי מחק את ההוצאה של הדלק?".</div></div>
+      </section>
+
+      <!-- 11 -->
+      <section class="g" id="he-gear">
+        <div class="g-head"><span class="tile t-gear"><svg class="i"><use href="#i-bag"/></svg></span><div><span class="k">פרק 11</span><h2>ציוד וקניות</h2></div></div>
+        <div class="g-body two-shots">
+          <div>
+            <p class="lead">שתי רשימות משותפות באותו מסך: <b>ציוד</b>, כלומר מה מביאים ואילו משימות יש, ו<b>קניות</b>, מה צריך לקנות.</p>
+            <ol class="steps">
+              <li>בוחרים לשונית, <b class="ui">ציוד</b> או <b class="ui">קניות</b>, ולוחצים <b class="ui">הוספת ציוד</b> או <b class="ui">הוספת קנייה</b>.</li>
+              <li>כותבים מה צריך, כמה, ומי מביא או קונה. אפשר להשאיר את זה פתוח.</li>
+              <li>מי שלוקח פריט על עצמו לוחץ <b class="ui">אני מביא/ה</b> או <b class="ui">אני קונה</b>, וכולם רואים את זה בצבע שלו.</li>
+              <li>מסמנים פריט כשהוא מוכן או נקנה.</li>
+            </ol>
+            <h3>תצוגות</h3>
+            <p><b class="ui">הכול</b>, <b class="ui">לפי קטגוריה</b>, <b class="ui">לפי אדם</b> או <b class="ui">שלי</b>, רק מה שעליכם.</p>
+            <h3>מקנייה להוצאה</h3>
+            <p>סיימתם בסופר? לוחצים <b class="ui">קניתם? הפכו להוצאה</b>, בוחרים את הפריטים שנקנו, והם נרשמים כהוצאה אחת. כל פריט נספר פעם אחת בלבד.</p>
+          </div>
+          <div class="shots">
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/07-gear.webp" width="600" height="1200" alt="רשימת הציוד עם מי מביא מה" loading="lazy"></div></div><figcaption>ציוד</figcaption></figure>
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/12-shopping-by-person.webp" width="600" height="1200" alt="רשימת הקניות לפי אדם" loading="lazy"></div></div><figcaption>קניות לפי אדם</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="g" id="he-route">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-map"/></svg></span><div><span class="k">פרק 12</span><h2>מסלול</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">התוכנית של כל יום, עם ניווט בלחיצה לכל עצירה.</p>
+            <ol class="steps">
+              <li>במסך המסלול בוחרים יום בלשוניות <b class="ui">יום 1</b>, <b class="ui">יום 2</b> וכן הלאה, ולוחצים <b class="ui">הוספת עצירה</b>.</li>
+              <li>ממלאים שם, תאריך (או טווח תאריכים, למשל ללינה) ושעה. השעה לא חובה, ועצירות עם שעה מוצגות לפי הסדר.</li>
+              <li>מוסיפים כתובת או קישור לניווט, טלפון של המקום, עלות והערות.</li>
+              <li>מסמנים מי מגיע, או שכל אחד לוחץ לבד <b class="ui">אני מגיע/ה</b>.</li>
+            </ol>
+            <p>מתחת לכתובת יש כפתורים שפותחים אותה ישר ב-<b>Waze</b> או ב-<b>Google Maps</b> (ובאייפון גם ב-Apple Maps). בעצירה עם טלפון יש גם כפתור <b class="ui">חיוג</b>.</p>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>יוצאים שוב לאותו מקום? את המסלול אפשר להעתיק מאירוע קודם (פרק 16).</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/06-itinerary.webp" width="600" height="1200" alt="המסלול לפי ימים ושעות עם כפתור ניווט" loading="lazy"></div></div><figcaption>מסלול</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="g" id="he-albums">
+        <div class="g-head"><span class="tile t-album"><svg class="i"><use href="#i-image"/></svg></span><div><span class="k">פרק 13</span><h2>אלבומים</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">כל התמונות של הקבוצה במקום אחד. האלבומים נשמרים ב-Google Photos, ובאירוע שומרים את הקישורים אליהם.</p>
+            <ol class="steps">
+              <li>ב-Google Photos פותחים אלבום ← שיתוף ← יצירת קישור, ומעתיקים אותו.</li>
+              <li>במסך האלבומים לוחצים <b class="ui">הוספת אלבום</b>, נותנים שם ומדביקים את הקישור.</li>
+              <li>כל משתתף לוחץ <b class="ui">פתיחה</b>, רואה את התמונות ומוסיף משלו, לפי ההרשאות שבאלבום.</li>
+            </ol>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>מחיקת אלבום מהאירוע מסירה רק את הקישור. האלבום עצמו ב-Google Photos נשאר.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/09-gallery.webp" width="600" height="1200" alt="מסך האלבומים המשותפים" loading="lazy"></div></div><figcaption>אלבומים</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 14 -->
+      <section class="g" id="he-currency">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-globe"/></svg></span><div><span class="k">פרק 14</span><h2>מחשבון מטבע</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">באירוע בחו״ל: כמה זה בשקלים? מקלידים סכום ורואים מיד את ההמרה, לפי השער של היום.</p>
+            <ul class="dots">
+              <li>מחשב בין המטבע במקום למטבע ההתחשבנות של האירוע. אפשר לבחור גם מטבעות אחרים.</li>
+              <li><b class="ui">החלפת כיוון</b> הופכת את ההמרה, ו<b class="ui">רענון</b> מביא שער עדכני.</li>
+              <li>מופיע רק באירועים בחו״ל.</li>
+            </ul>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/10-currency.webp" width="600" height="1200" alt="מחשבון המטבע" loading="lazy"></div></div><figcaption>מחשבון מטבע</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 15 -->
+      <section class="g" id="he-diet">
+        <div class="g-head"><span class="tile t-gear"><svg class="i"><use href="#i-heart"/></svg></span><div><span class="k">פרק 15</span><h2>תזונה ואלרגיות</h2></div></div>
+        <p class="lead">מי צמחוני, מי אלרגי לאגוזים? כל משפחה ממלאת פעם אחת, וכל מי שמארגן את האוכל רואה סיכום.</p>
+        <ol class="steps">
+          <li>במסך האירוע לוחצים על <b class="ui">תזונה ואלרגיות</b>.</li>
+          <li>תחת <b>המשפחה שלי באירוע הזה</b> מסמנים העדפות (צמחוני, טבעוני, ללא גלוטן, כשר, ללא לקטוז) ואלרגיות (אגוזים, בוטנים, חלב, ביצים, שומשום, דגים, סויה), ואפשר להוסיף הערה.</li>
+          <li>לוחצים שמירה. למעלה מופיע סיכום של כל המשפחות.</li>
+        </ol>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>זה לא חובה. מה שממלאים מוצג רק למשתתפי אותו אירוע, וכל משפחה מעדכנת רק את עצמה. כשעוזבים את האירוע, המידע הזה נמחק.</div></div>
+      </section>
+
+      <!-- 16 -->
+      <section class="g" id="he-copy">
+        <div class="g-head"><span class="tile t-pdf"><svg class="i"><use href="#i-copy"/></svg></span><div><span class="k">פרק 16</span><h2>העתקה מאירוע קודם וסיכום PDF</h2></div></div>
+        <h3>יוצאים שוב? מעתיקים</h3>
+        <ol class="steps">
+          <li>במסך הציוד והקניות או במסך המסלול לוחצים <b class="ui">העתקה מאירוע אחר</b>.</li>
+          <li>בוחרים מאיזה אירוע, ומה להעתיק: ציוד ומשימות, רשימת קניות, מסלול.</li>
+          <li>הפריטים מגיעים כחדשים, עוד לא מסומנים. מה שכבר קיים לא מוכפל, ותאריכי המסלול זזים לפי תאריך ההתחלה של האירוע החדש.</li>
+        </ol>
+        <p>אפשר להעתיק מאירוע מאותו סוג: בארץ מבארץ, וחו״ל מחו״ל.</p>
+        <h3>סיכום האירוע ב-PDF</h3>
+        <p>דרך <b class="ui">⋯</b> ← <b class="ui">סיכום PDF</b>, או מהכרטיס שבמסך האירוע. מקבלים מסמך מעוצב עם המסלול, ההוצאות, מי מעביר למי, והציוד והקניות. אפשר <b class="ui">הורדה לטלפון</b> או <b class="ui">שיתוף</b> בוואטסאפ או במייל. במהלך האירוע מתקבל סיכום ביניים, ובסופו הסיכום המלא.</p>
+      </section>
+
+      <!-- 17 -->
+      <section class="g" id="he-notif">
+        <div class="g-head"><span class="tile t-album"><svg class="i"><use href="#i-bell"/></svg></span><div><span class="k">פרק 17</span><h2>התראות</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">התראה בטלפון כשמשהו חשוב קורה: הוצאה חדשה, החזר חוב, פריט ששובץ לכם, או משתתף שהצטרף.</p>
+            <h3>תיבת ההתראות</h3>
+            <p>הפעמון במסך הבית פותח את כל מה שקרה באירועים שלכם. מסננים לפי <b class="ui">לא נקראו</b>, <b class="ui">הוצאות</b>, <b class="ui">רשימות</b> או <b class="ui">משתתפים</b>. לחיצה על התראה פותחת את המסך הנכון, והחלקה מוחקת אותה (ויש כמה שניות לבטל).</p>
+            <h3>התראות לכל אירוע</h3>
+            <p>ב<b class="ui">⋯</b> ← <b class="ui">התראות</b> בוחרים, רק בשבילכם, על מה האירוע הזה ישלח לכם התראות: הוצאות והחזרים, ציוד וקניות, משתתפים חדשים. אפשר גם להשתיק את כל האירוע. מה שכבוי לא קופץ בטלפון, אבל עדיין מופיע בתיבה.</p>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/14-inbox.webp" width="600" height="1200" alt="תיבת ההתראות" loading="lazy"></div></div><figcaption>התראות</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 18 -->
+      <section class="g" id="he-offline">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-wifioff"/></svg></span><div><span class="k">פרק 18</span><h2>בלי אינטרנט</h2></div></div>
+        <p class="lead">אין קליטה בנחל? כל מה שכבר נפתח בטלפון זמין גם בלי חיבור: מסלול, הוצאות, ציוד וקניות.</p>
+        <ul class="dots">
+          <li>בתחתית המסך מופיע <b class="ui">אין חיבור</b>, עם השעה של הנתונים שמוצגים.</li>
+          <li>בזמן הזה אפשר לצפות, אבל לא לשנות. כשהחיבור חוזר, האפליקציה מתעדכנת לבד.</li>
+          <li>לכניסה הראשונה לאפליקציה, ולפתיחה של אירוע שעוד לא נפתח בטלפון, צריך חיבור.</li>
+        </ul>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>לפני שיוצאים למקום בלי קליטה, פותחים פעם אחת את האירוע ואת המסלול, וכך הם נשמרים בטלפון.</div></div>
+      </section>
+
+      <!-- 19 -->
+      <section class="g" id="he-settings">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-sliders"/></svg></span><div><span class="k">פרק 19</span><h2>הגדרות וחשבון</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">גלגל השיניים במסך הבית.</p>
+            <ul class="dots">
+              <li><b class="ui">עריכת פרופיל</b>: שם, תמונה וטלפון.</li>
+              <li><b class="ui">הצבע שלי</b>: הצבע שבו יסמנו אתכם אצל כולם.</li>
+              <li><b class="ui">מצב כהה</b>, <b class="ui">שפה</b> (עברית או אנגלית) ו<b class="ui">מטבע תצוגה</b> לסיכום במסך הבית.</li>
+              <li><b class="ui">התראות</b> ו<b class="ui">התאמה מאנשי הקשר</b>.</li>
+              <li><b class="ui">משתמשים חסומים</b>: חסמתם מישהו? כאן מבטלים את החסימה. כדי לחסום או לדווח על משתמש, לוחצים עליו ברשימת המשתתפים ← <b class="ui">דיווח או חסימה</b>.</li>
+              <li><b class="ui">פניות והצעות</b>: משהו לא עובד? רעיון לשיפור? כותבים לנו ישר מהאפליקציה.</li>
+            </ul>
+            <h3>התנתקות ומחיקת חשבון</h3>
+            <p>בכרטיס <b>חשבון</b> מחליקים כדי לראות <b class="ui">התנתקות</b> או <b class="ui">מחיקת חשבון</b>. מחיקה היא מיידית וסופית. כל הפרטים בעמוד <a href="delete-account.html">מחיקת חשבון</a>.</p>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>כשיוצאת גרסה חדשה, האפליקציה תציע לעדכן. כדאי לעדכן, כדי לקבל את התיקונים והשיפורים.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/13-settings.webp" width="600" height="1200" alt="מסך ההגדרות" loading="lazy"></div></div><figcaption>הגדרות</figcaption></figure>
+        </div>
+      </section>
+
+      <div class="end">
+        <h2>מוכנים לאירוע הראשון?</h2>
+        <p>שאלה, רעיון או משהו שלא עובד? נשמח לשמוע.</p>
+        <a class="pill" href="/">לדף הבית</a><a class="pill" href="contact.html">צרו קשר</a>
+      </div>
+    </article>
+  </div>
+  <button class="toc-btn" type="button"><svg class="i"><use href="#i-list"/></svg>תוכן העניינים</button>
+  <div class="scrim"></div>
+</section>
+
+<!-- ====================================================================== ENGLISH -->
+<section lang-block="en" dir="ltr">
+  <div class="g-hero">
+    <div>
+      <span class="eb">User guide</span>
+      <h1>Everything you can do with SyncGo</h1>
+      <p>From installing the app to settling the last debt after the trip. Step by step, with the app's real screens.</p>
+      <div class="chips"><span>Trips</span><span>Celebrations</span><span>Get-togethers</span><span>Sports</span></div>
+    </div>
+    <div class="objs" aria-hidden="true">
+      <img class="o1" src="/assets/img/objects/tent.webp" alt="" width="400" height="400">
+      <img class="o2" src="/assets/img/objects/cake.webp" alt="" width="400" height="400">
+      <img class="o3" src="/assets/img/objects/grill.webp" alt="" width="400" height="400">
+      <img class="o4" src="/assets/img/objects/soccer.webp" alt="" width="400" height="400">
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#en-start">Getting started</a></li>
+        <li><a href="#en-home">Home screen</a></li>
+        <li><a href="#en-create">Creating an event</a></li>
+        <li><a href="#en-types">Event types and tools</a></li>
+        <li><a href="#en-invite">Inviting friends</a></li>
+        <li><a href="#en-hub">The event screen</a></li>
+        <li><a href="#en-expenses">Expenses</a></li>
+        <li><a href="#en-settle">Who owes whom</a></li>
+        <li><a href="#en-family">Splitting by families</a></li>
+        <li><a href="#en-activity">Activity and restore</a></li>
+        <li><a href="#en-gear">Gear and shopping</a></li>
+        <li><a href="#en-route">Itinerary</a></li>
+        <li><a href="#en-albums">Albums</a></li>
+        <li><a href="#en-currency">Currency calculator</a></li>
+        <li><a href="#en-diet">Diet and allergies</a></li>
+        <li><a href="#en-copy">Copy and PDF summary</a></li>
+        <li><a href="#en-notif">Notifications</a></li>
+        <li><a href="#en-offline">Without internet</a></li>
+        <li><a href="#en-settings">Settings and account</a></li>
+      </ol>
+      <div class="help">Didn't find an answer? <a href="contact.html">Write to us</a> and we'll get back to you.</div>
+    </aside>
+
+    <article>
+      <section class="g" id="en-start">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-phone"/></svg></span><div><span class="k">Chapter 1</span><h2>Getting started</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">Signing up takes less than a minute, and there's no password to remember.</p>
+            <ol class="steps">
+              <li>Install SyncGo from Google Play. The iPhone version is coming soon to the App Store.</li>
+              <li>On the welcome screen, choose how to sign in: <b class="ui">Continue with Google</b>, <b class="ui">Continue with Apple</b> (on iPhone), or email. With email, tap <b class="ui">Send code</b> and type the code you receive.</li>
+              <li>Enter your name. This is the name your friends see in events.</li>
+              <li>The app asks for two permissions, and neither is required: <b>contacts</b>, to find friends who already use SyncGo, and <b>notifications</b>, so you know when someone adds an expense or assigns you an item.</li>
+            </ol>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>Phone numbers from your contacts are used only to find friends, and we don't store them. You can turn this off any time in Settings, under <b class="ui">Match from contacts</b>.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/11-sign-in.webp" width="600" height="1200" alt="The SyncGo sign-in screen" loading="lazy"></div></div><figcaption>Sign in</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-home">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-home"/></svg></span><div><span class="k">Chapter 2</span><h2>Home screen</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">All your events in one place, with your balance in each: what you're owed and what you owe.</p>
+            <h3>Filters</h3>
+            <p>The chips at the top filter: <b class="ui">All</b>, <b class="ui">Local</b>, <b class="ui">Abroad</b> and <b class="ui">Past</b>. Long-press a chip to make it the view the app opens on.</p>
+            <h3>Search</h3>
+            <p>Tap the search icon and type the name of an event or a participant. Search covers all your events, including the ones not shown right now. Without internet it searches only the events already saved on your phone.</p>
+            <h3>Pin an event to the top</h3>
+            <p>Swipe or long-press an event card and choose <b class="ui">Pin to top</b>. The pinned event always comes first. You can pin one event, and the pin comes off by itself two days after the event ends.</p>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>The top of the screen also has the bell (notifications) and the gear (settings). Start a new event with the plus button.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/01-trips.webp" width="600" height="1200" alt="The home screen with your events and your balance in each" loading="lazy"></div></div><figcaption>Home</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-create">
+        <div class="g-head"><span class="tile t-exp"><svg class="i"><use href="#i-plus"/></svg></span><div><span class="k">Chapter 3</span><h2>Creating an event</h2></div></div>
+        <div class="g-body solo">
+          <div>
+            <p class="lead">A trip, a birthday, a BBQ or a soccer game with friends. Here's how to start one.</p>
+            <ol class="steps">
+              <li>On the home screen, tap the plus: <b class="ui">New event</b>.</li>
+              <li><b>Event type:</b> pick a category, then the type (for example Celebrations → Birthday). The type sets the picture, the color and the tools the event starts with. All the options are in the next chapter.</li>
+              <li><b>Name and dates:</b> give it a name and pick the start and end dates on one calendar. Tap the month name to jump to another month or year, and <b class="ui">Today</b> brings you back.</li>
+              <li><b>Local or abroad?</b> A local event uses one currency. Abroad, you also pick the local currency and the settlement currency, and you can add expenses in both.</li>
+              <li><b>Splitting expenses:</b> if families are coming, turn on <b class="ui">Split by families</b> (see chapter 9).</li>
+              <li><b>Who's coming?</b> Pick people from your contacts and from earlier events. Anyone not on SyncGo yet joins with an invite link (chapter 5). For a group you invite again and again, like your family or your work friends, tap <b class="ui">Save as group</b>, and next time pick it from <b class="ui">My groups</b>.</li>
+              <li>Tap <b class="ui">Create event</b>, and everyone sees it right away.</li>
+            </ol>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>Your groups are private. Nobody else sees them. You can change any detail later from <b class="ui">⋯</b> → <b class="ui">Edit event</b>.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="g" id="en-types">
+        <div class="g-head"><span class="tile t-pdf"><svg class="i"><use href="#i-grid"/></svg></span><div><span class="k">Chapter 4</span><h2>Event types and tools</h2></div></div>
+        <p class="lead">Four categories and 16 types. Each type starts with the tools that fit it.</p>
+        <div class="cats">
+          <div class="cat c1"><header><img src="/assets/img/objects/tent.webp" alt="" width="400" height="400" loading="lazy"><div><b>Trips</b><small>Local or abroad</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/tent.webp" alt="" loading="lazy">Trip / camping</span><span><img src="/assets/img/objects/plane.webp" alt="" loading="lazy">Flight</span><span><img src="/assets/img/objects/skis.webp" alt="" loading="lazy">Ski trip</span><span><img src="/assets/img/objects/heart.webp" alt="" loading="lazy">Honeymoon</span></div></div>
+          <div class="cat c2"><header><img src="/assets/img/objects/cake.webp" alt="" width="400" height="400" loading="lazy"><div><b>Celebrations</b><small>Days you celebrate together</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/cake.webp" alt="" loading="lazy">Birthday</span><span><img src="/assets/img/objects/rings.webp" alt="" loading="lazy">Wedding</span><span><img src="/assets/img/objects/bottle_pop.webp" alt="" loading="lazy">Bachelor party</span><span><img src="/assets/img/objects/cocktail.webp" alt="" loading="lazy">Bachelorette party</span><span><img src="/assets/img/objects/pomegranate.webp" alt="" loading="lazy">Holiday meal</span><span><img src="/assets/img/objects/laptop.webp" alt="" loading="lazy">Company event</span></div></div>
+          <div class="cat c3"><header><img src="/assets/img/objects/grill.webp" alt="" width="400" height="400" loading="lazy"><div><b>Get-togethers</b><small>Good food and friends</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/grill.webp" alt="" loading="lazy">BBQ</span><span><img src="/assets/img/objects/picnic.webp" alt="" loading="lazy">Picnic</span><span><img src="/assets/img/objects/coffee.webp" alt="" loading="lazy">Friends meetup</span></div></div>
+          <div class="cat c4"><header><img src="/assets/img/objects/soccer.webp" alt="" width="400" height="400" loading="lazy"><div><b>Sports &amp; activity</b><small>Games and sports days</small></div></header>
+            <div class="types"><span><img src="/assets/img/objects/soccer.webp" alt="" loading="lazy">Soccer</span><span><img src="/assets/img/objects/basketball.webp" alt="" loading="lazy">Basketball</span><span><img src="/assets/img/objects/trophy.webp" alt="" loading="lazy">Sports day</span></div></div>
+        </div>
+        <h3>The tools in an event</h3>
+        <div class="tools">
+          <div class="tool"><span class="tile t-exp"><svg class="i"><use href="#i-coin"/></svg></span><div><b>Expenses &amp; budget</b><small>Who paid, who owes whom</small></div></div>
+          <div class="tool"><span class="tile t-gear"><svg class="i"><use href="#i-bag"/></svg></span><div><b>Gear &amp; shopping</b><small>Who brings what, what to buy</small></div></div>
+          <div class="tool"><span class="tile t-route"><svg class="i"><use href="#i-map"/></svg></span><div><b>Itinerary</b><small>Days, stops and navigation</small></div></div>
+          <div class="tool"><span class="tile t-album"><svg class="i"><use href="#i-image"/></svg></span><div><b>Albums</b><small>Links to shared albums</small></div></div>
+          <div class="tool"><span class="tile t-mem"><svg class="i"><use href="#i-globe"/></svg></span><div><b>Currency calculator</b><small>Only for events abroad</small></div></div>
+          <div class="tool"><span class="tile t-gear"><svg class="i"><use href="#i-heart"/></svg></span><div><b>Diet &amp; allergies</b><small>Each family's preferences and allergies</small></div></div>
+        </div>
+        <p>Participants and the PDF summary are in every event. A tool that doesn't fit the type starts off. For example, a birthday has no itinerary, and soccer has no itinerary and no diet. The event's creator can turn any tool on or off from <b class="ui">⋯</b> → <b class="ui">Event tools</b>, for everyone in the event.</p>
+        <div class="tip green"><svg class="i"><use href="#i-bulb"/></svg><div>Turning a tool off deletes nothing. It only hides the tool and stops its notifications, and turning it back on shows everything again. <b>Expenses</b> can be turned off only while the event has no expenses.</div></div>
+      </section>
+
+      <section class="g" id="en-invite">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-link"/></svg></span><div><span class="k">Chapter 5</span><h2>Inviting friends</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">Two ways: add people who are already on SyncGo, or send a link anyone can join with.</p>
+            <h3>Add people directly</h3>
+            <ol class="steps">
+              <li>On the event screen, open the <b class="ui">Participants</b> card.</li>
+              <li>Tap <b class="ui">Add people</b> and select people from your contacts or earlier events.</li>
+              <li>Tap <b class="ui">Add to event</b>.</li>
+            </ol>
+            <h3>Invite link</h3>
+            <ol class="steps">
+              <li>On the participants screen tap <b class="ui">Invite link</b>, or use <b class="ui">⋯</b> → <b class="ui">Share the event</b>.</li>
+              <li>Send the link on WhatsApp, by text or by email.</li>
+              <li>Whoever opens the link lands in the event and taps <b class="ui">Join the event</b>. Anyone without the app gets a page with a download link, and after signing in the join continues by itself.</li>
+            </ol>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>Every participant has their own color, so you can see who brings what and who paid. Everyone can pick their own color in Settings.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/03-members.webp" width="600" height="1200" alt="The event participants, each in their own color" loading="lazy"></div></div><figcaption>Participants</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-hub">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-grid"/></svg></span><div><span class="k">Chapter 6</span><h2>The event screen</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">The main screen of each event: your balance, how many days are left, and all the tools as cards.</p>
+            <p>Tap a card to open a tool. The <b class="ui">⋯</b> menu at the top has:</p>
+            <ul class="dots">
+              <li><b class="ui">Edit event</b>: name, dates, type, currencies and participants.</li>
+              <li><b class="ui">Event tools</b>: which tools show. For the event's creator only.</li>
+              <li><b class="ui">Notifications</b>: what this event notifies you about (chapter 17).</li>
+              <li><b class="ui">PDF summary</b>: the whole event in one document (chapter 16).</li>
+              <li><b class="ui">Leave the event</b>: your expenses stay, so the others' balances don't change.</li>
+            </ul>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>Every change anyone makes shows up for everyone instantly, with no refresh.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/02-trip-hub.webp" width="600" height="1200" alt="The event screen with its tool cards" loading="lazy"></div></div><figcaption>Event screen</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-expenses">
+        <div class="g-head"><span class="tile t-exp"><svg class="i"><use href="#i-coin"/></svg></span><div><span class="k">Chapter 7</span><h2>Expenses</h2></div></div>
+        <div class="g-body two-shots">
+          <div>
+            <p class="lead">Enter each expense once, and the app works out everyone's balance by itself.</p>
+            <ol class="steps">
+              <li>On the expenses screen, tap <b class="ui">Add expense</b>.</li>
+              <li>Write <b>what</b> it was for (for example "Camping groceries"), the <b>amount</b> and the <b>date</b>. Abroad, also pick the expense's currency, and it's converted to the settlement currency for you.</li>
+              <li>Choose <b class="ui">Who paid?</b></li>
+              <li>Choose <b class="ui">How to split?</b>
+                <ul class="dots">
+                  <li><b>Equal for all</b>: everyone in the event.</li>
+                  <li><b>Equal for some</b>: tick only the people who took part.</li>
+                  <li><b>Exact amounts</b>: set what each person owes.</li>
+                  <li><b>Families</b>: shown when splitting by families is on (chapter 9).</li>
+                </ul>
+              </li>
+              <li>Tap <b class="ui">Add</b>.</li>
+            </ol>
+            <p>To edit or delete an expense, swipe its row in the list. After a delete, everyone's debts are recalculated.</p>
+          </div>
+          <div class="shots">
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/04-expenses.webp" width="600" height="1200" alt="The expenses screen with balances" loading="lazy"></div></div><figcaption>Expenses and balances</figcaption></figure>
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/05-add-expense.webp" width="600" height="1200" alt="Adding a new expense" loading="lazy"></div></div><figcaption>Add expense</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="g" id="en-settle">
+        <div class="g-head"><span class="tile t-exp"><svg class="i"><use href="#i-swap"/></svg></span><div><span class="k">Chapter 8</span><h2>Who owes whom, and settling up</h2></div></div>
+        <p class="lead">The top of the expenses screen shows exactly who should pay whom, and how much. The app keeps the number of transfers to a minimum.</p>
+        <ol class="steps">
+          <li>Next to a debt of yours, tap <b class="ui">I paid</b>. Next to money you're owed, tap <b class="ui">Received</b>.</li>
+          <li>Enter how much was transferred. A partial payment is fine too.</li>
+          <li>In Israel you can tap <b class="ui">Open in Bit</b>, pay there, and come back to mark it as paid.</li>
+        </ol>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>SyncGo doesn't move money. Marking a payment only updates the balances after the money was actually sent (by Bit, bank transfer or cash). A payment marked by mistake can be cancelled, and the balances go back to how they were.</div></div>
+      </section>
+
+      <section class="g" id="en-family">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-users"/></svg></span><div><span class="k">Chapter 9</span><h2>Splitting by families</h2></div></div>
+        <p class="lead">When several families come, each participant stands for their family, and expenses are split by how many people are in each family.</p>
+        <ol class="steps">
+          <li>When creating the event, or in <b class="ui">Edit event</b>, turn on <b class="ui">Split by families</b>.</li>
+          <li>Choose how much a child counts: half (the default), a quarter, three quarters, like an adult, or free.</li>
+          <li>Each participant answers <b class="ui">Who's coming with you?</b> once: how many adults and how many kids. The event's creator can also update this for others, from the participants list.</li>
+          <li>When adding an expense, choose <b class="ui">Families</b>. For an expense only the adults share, like wine or beer, tick <b class="ui">No kids</b>.</li>
+        </ol>
+        <table class="mini"><tr><th>Example: a $300 expense</th><th>Adults</th><th>Kids</th><th>Shares</th><th>Pays</th></tr>
+          <tr><td>The Cohens</td><td>2</td><td>2</td><td>3</td><td>$180</td></tr>
+          <tr><td>The Levys</td><td>2</td><td>0</td><td>2</td><td>$120</td></tr></table>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>A change in the family settings applies to new expenses only. Existing expenses don't change.</div></div>
+      </section>
+
+      <section class="g" id="en-activity">
+        <div class="g-head"><span class="tile t-pdf"><svg class="i"><use href="#i-clock"/></svg></span><div><span class="k">Chapter 10</span><h2>Activity and restore</h2></div></div>
+        <p class="lead">A log of everything that happened with money in the event: who added, edited or deleted an expense, and who marked or cancelled a payment.</p>
+        <ol class="steps">
+          <li>On the expenses screen, tap <b class="ui">Activity &amp; restore</b>.</li>
+          <li>Next to a deleted expense or a cancelled payment, tap <b class="ui">Restore</b>, and the balances update by themselves.</li>
+        </ol>
+        <div class="tip green"><svg class="i"><use href="#i-bulb"/></svg><div>You can restore for up to 90 days after a delete. No more "who deleted the fuel expense?".</div></div>
+      </section>
+
+      <section class="g" id="en-gear">
+        <div class="g-head"><span class="tile t-gear"><svg class="i"><use href="#i-bag"/></svg></span><div><span class="k">Chapter 11</span><h2>Gear and shopping</h2></div></div>
+        <div class="g-body two-shots">
+          <div>
+            <p class="lead">Two shared lists on one screen: <b>gear</b>, meaning what to bring and which tasks there are, and <b>shopping</b>, what to buy.</p>
+            <ol class="steps">
+              <li>Pick a tab, <b class="ui">Gear</b> or <b class="ui">Shopping</b>, and tap <b class="ui">Add gear</b> or <b class="ui">Add item</b>.</li>
+              <li>Write what's needed, how many, and who brings or buys it. You can leave that open.</li>
+              <li>Whoever takes an item taps <b class="ui">I'm bringing it</b> or <b class="ui">I'm buying it</b>, and everyone sees it in their color.</li>
+              <li>Tick an item when it's ready or bought.</li>
+            </ol>
+            <h3>Views</h3>
+            <p><b class="ui">All</b>, <b class="ui">By category</b>, <b class="ui">By person</b> or <b class="ui">Mine</b>, just what's on you.</p>
+            <h3>From shopping to an expense</h3>
+            <p>Done at the supermarket? Tap <b class="ui">Bought it? Make it an expense</b>, select the items you bought, and they're recorded as one expense. Each item is counted once only.</p>
+          </div>
+          <div class="shots">
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/07-gear.webp" width="600" height="1200" alt="The gear list with who brings what" loading="lazy"></div></div><figcaption>Gear</figcaption></figure>
+            <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/12-shopping-by-person.webp" width="600" height="1200" alt="The shopping list by person" loading="lazy"></div></div><figcaption>Shopping by person</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="g" id="en-route">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-map"/></svg></span><div><span class="k">Chapter 12</span><h2>Itinerary</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">The plan for each day, with one-tap navigation to every stop.</p>
+            <ol class="steps">
+              <li>On the itinerary screen, pick a day from the <b class="ui">Day 1</b>, <b class="ui">Day 2</b>… tabs and tap <b class="ui">Add a stop</b>.</li>
+              <li>Fill in a name, a date (or a date range, for a place you stay at) and a time. The time is optional, and timed stops are shown in order.</li>
+              <li>Add an address or a navigation link, the place's phone, the cost and notes.</li>
+              <li>Mark who's coming, or let everyone tap <b class="ui">I'm going</b> themselves.</li>
+            </ol>
+            <p>Under the address there are buttons that open it straight in <b>Waze</b> or <b>Google Maps</b> (and Apple Maps on iPhone). A stop with a phone number also has a <b class="ui">Call</b> button.</p>
+            <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>Going to the same place again? Copy the itinerary from an earlier event (chapter 16).</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/06-itinerary.webp" width="600" height="1200" alt="The itinerary by day and time, with navigation" loading="lazy"></div></div><figcaption>Itinerary</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-albums">
+        <div class="g-head"><span class="tile t-album"><svg class="i"><use href="#i-image"/></svg></span><div><span class="k">Chapter 13</span><h2>Albums</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">All the group's photos in one place. The albums live in Google Photos, and the event keeps the links to them.</p>
+            <ol class="steps">
+              <li>In Google Photos, open an album → Share → Create link, and copy it.</li>
+              <li>On the albums screen, tap <b class="ui">Add album</b>, give it a name and paste the link.</li>
+              <li>Everyone taps <b class="ui">Open</b>, sees the photos and adds their own, according to the album's permissions.</li>
+            </ol>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>Removing an album from the event only removes the link. The album itself stays in Google Photos.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/09-gallery.webp" width="600" height="1200" alt="The shared albums screen" loading="lazy"></div></div><figcaption>Albums</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-currency">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-globe"/></svg></span><div><span class="k">Chapter 14</span><h2>Currency calculator</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">Abroad: how much is that at home? Type an amount and see the conversion right away, at today's rate.</p>
+            <ul class="dots">
+              <li>Converts between the event's local currency and its settlement currency. You can pick other currencies too.</li>
+              <li>The swap button flips the direction, and refresh gets the latest rate.</li>
+              <li>Shown only in events abroad.</li>
+            </ul>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/10-currency.webp" width="600" height="1200" alt="The currency calculator" loading="lazy"></div></div><figcaption>Currency calculator</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-diet">
+        <div class="g-head"><span class="tile t-gear"><svg class="i"><use href="#i-heart"/></svg></span><div><span class="k">Chapter 15</span><h2>Diet and allergies</h2></div></div>
+        <p class="lead">Who's vegetarian, who's allergic to nuts? Each family fills it in once, and whoever plans the food sees a summary.</p>
+        <ol class="steps">
+          <li>On the event screen, tap <b class="ui">Diet &amp; allergies</b>.</li>
+          <li>Under <b>My family at this event</b>, tick preferences (vegetarian, vegan, gluten-free, kosher, lactose-free) and allergies (nuts, peanuts, dairy, eggs, sesame, fish, soy), and add a note if you like.</li>
+          <li>Tap save. A summary of all the families shows at the top.</li>
+        </ol>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>It's optional. What you fill in is shown only to the participants of that event, and each family updates only its own. When you leave the event, this information is deleted.</div></div>
+      </section>
+
+      <section class="g" id="en-copy">
+        <div class="g-head"><span class="tile t-pdf"><svg class="i"><use href="#i-copy"/></svg></span><div><span class="k">Chapter 16</span><h2>Copying from an earlier event, and the PDF summary</h2></div></div>
+        <h3>Going again? Copy it</h3>
+        <ol class="steps">
+          <li>On the gear &amp; shopping screen or the itinerary screen, tap <b class="ui">Copy from another event</b>.</li>
+          <li>Choose the event to copy from, and what to copy: gear and tasks, the shopping list, the itinerary.</li>
+          <li>Items arrive as new and unticked. Nothing already there is duplicated, and itinerary dates move to the new event's start date.</li>
+        </ol>
+        <p>You can copy from an event of the same kind: local from local, abroad from abroad.</p>
+        <h3>The event summary as a PDF</h3>
+        <p>From <b class="ui">⋯</b> → <b class="ui">PDF summary</b>, or from the card on the event screen. You get a designed document with the itinerary, the expenses, who pays whom, and the gear and shopping. Save it to your phone or share it on WhatsApp or by email. During the event you get an interim summary, and at the end the full one.</p>
+      </section>
+
+      <section class="g" id="en-notif">
+        <div class="g-head"><span class="tile t-album"><svg class="i"><use href="#i-bell"/></svg></span><div><span class="k">Chapter 17</span><h2>Notifications</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">A notification on your phone when something important happens: a new expense, a debt paid back, an item assigned to you, or someone joining.</p>
+            <h3>The notifications inbox</h3>
+            <p>The bell on the home screen opens everything that happened in your events. Filter by unread, expenses, lists or participants. Tapping a notification opens the right screen, and swiping deletes it (with a few seconds to undo).</p>
+            <h3>Notifications per event</h3>
+            <p>In <b class="ui">⋯</b> → <b class="ui">Notifications</b> you choose, just for you, what this event notifies you about: expenses and paybacks, gear and shopping, new participants. You can also mute the whole event. What's off doesn't pop up on your phone, but still shows in the inbox.</p>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/14-inbox.webp" width="600" height="1200" alt="The notifications inbox" loading="lazy"></div></div><figcaption>Notifications</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="g" id="en-offline">
+        <div class="g-head"><span class="tile t-route"><svg class="i"><use href="#i-wifioff"/></svg></span><div><span class="k">Chapter 18</span><h2>Without internet</h2></div></div>
+        <p class="lead">No signal on the trail? Everything already opened on your phone is available offline: itinerary, expenses, gear and shopping.</p>
+        <ul class="dots">
+          <li>The bottom of the screen shows <b class="ui">No connection</b>, with the time of the data you're seeing.</li>
+          <li>Meanwhile you can view but not change things. When the connection is back, the app updates by itself.</li>
+          <li>The very first sign-in, and opening an event not yet opened on the phone, need a connection.</li>
+        </ul>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>Before heading somewhere without signal, open the event and the itinerary once, so they're saved on your phone.</div></div>
+      </section>
+
+      <section class="g" id="en-settings">
+        <div class="g-head"><span class="tile t-mem"><svg class="i"><use href="#i-sliders"/></svg></span><div><span class="k">Chapter 19</span><h2>Settings and account</h2></div></div>
+        <div class="g-body">
+          <div>
+            <p class="lead">The gear icon on the home screen.</p>
+            <ul class="dots">
+              <li><b class="ui">Edit profile</b>: name, photo and phone.</li>
+              <li><b class="ui">My colour</b>: the color everyone sees you in.</li>
+              <li><b class="ui">Dark mode</b>, <b class="ui">Language</b> (English or Hebrew) and the display currency for the home summary.</li>
+              <li><b class="ui">Notifications</b> and <b class="ui">Match from contacts</b>.</li>
+              <li><b class="ui">Blocked users</b>: blocked someone? Unblock them here. To block or report someone, tap them in the participants list → <b class="ui">Report or block</b>.</li>
+              <li><b class="ui">Feedback &amp; ideas</b>: something not working? An idea? Write to us right from the app.</li>
+            </ul>
+            <h3>Signing out and deleting your account</h3>
+            <p>On the <b>Account</b> card, swipe to see <b class="ui">Sign out</b> or <b class="ui">Delete account</b>. Deleting is immediate and final. All the details are on the <a href="delete-account.html">delete account</a> page.</p>
+            <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>When a new version is out, the app offers to update. It's worth it, to get the latest fixes and improvements.</div></div>
+          </div>
+          <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/13-settings.webp" width="600" height="1200" alt="The settings screen" loading="lazy"></div></div><figcaption>Settings</figcaption></figure>
+        </div>
+      </section>
+
+      <div class="end">
+        <h2>Ready for your first event?</h2>
+        <p>A question, an idea or something that doesn't work? We'd love to hear.</p>
+        <a class="pill" href="/">Home page</a><a class="pill" href="contact.html">Contact us</a>
+      </div>
+    </article>
+  </div>
+  <button class="toc-btn" type="button"><svg class="i"><use href="#i-list"/></svg>Contents</button>
+  <div class="scrim"></div>
+</section>
+</main>
+<footer><div class="bar"><a href="/">SyncGo</a><a href="privacy.html">Privacy · פרטיות</a><a href="terms.html">Terms · תנאים</a>
+<a href="delete-account.html">Delete account · מחיקת חשבון</a><a href="mailto:support@syncgo.app">support@syncgo.app</a></div></footer>
+<script src="/assets/js/legal.js?v=20261205"></script>
+<script src="/assets/js/guide.js?v=20261205"></script></body></html>

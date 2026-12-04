@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SyncGo · כל הקבוצה, באותו מסלול</title>
 <meta name="description" content="SyncGo: תכנון טיולים ואירועים קבוצתיים וחלוקת הוצאות. מי חייב למי, מסלול, ציוד ואלבום משותף, מסונכרן בזמן אמת.">
-<meta name="theme-color" content="#F5F3EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F3EF">
 <link rel="icon" href="assets/img/logo.png">
 <meta property="og:title" content="SyncGo · כל הקבוצה, באותו מסלול">
 <meta property="og:description" content="תכנון טיולים ואירועים קבוצתיים וחלוקת הוצאות, מסונכרן בזמן אמת.">
@@ -27,24 +26,7 @@
   --r-card:30px;--r-big:40px;--ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E1015;--sheet:#171A21;--ink:#F2F4F7;--muted:#8C93A3;--line:#262A33;--soft:#1F232C;--shadow:rgba(0,0,0,.5);
-  --btn:#F2F4F7;--btn-ink:#0E1015;--pos:#4ADE80;--brand:#4D9BFF;--head2:#5D6473;
-  --logo-start:#7FB2FF;--logo-mid:#4D9BFF;--logo-end:#3FA2FF;
-  --h-tent:#16301F;--h-plane:#172741;--h-cake:#3A221B;--h-umbrella:#372D14;--h-mix:#231F3A;
-  --s-exp:#16301F;--s-gear:#3A2419;--s-route:#172741;--s-album:#3A1A2A;--s-pdf:#2A1F3D;--s-mem:#372D14;
-  --c-exp:#4ADE80;--c-gear:#FB923C;--c-route:#60A5FA;--c-album:#F472B6;--c-pdf:#C084FC;--c-mem:#FACC15;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#0E1015;--sheet:#171A21;--ink:#F2F4F7;--muted:#8C93A3;--line:#262A33;--soft:#1F232C;--shadow:rgba(0,0,0,.5);
-  --btn:#F2F4F7;--btn-ink:#0E1015;--pos:#4ADE80;--brand:#4D9BFF;--head2:#5D6473;
-  --logo-start:#7FB2FF;--logo-mid:#4D9BFF;--logo-end:#3FA2FF;
-  --h-tent:#16301F;--h-plane:#172741;--h-cake:#3A221B;--h-umbrella:#372D14;--h-mix:#231F3A;
-  --s-exp:#16301F;--s-gear:#3A2419;--s-route:#172741;--s-album:#3A1A2A;--s-pdf:#2A1F3D;--s-mem:#372D14;
-  --c-exp:#4ADE80;--c-gear:#FB923C;--c-route:#60A5FA;--c-album:#F472B6;--c-pdf:#C084FC;--c-mem:#FACC15;
-  color-scheme:dark;
-}
+/* light only (Shmuel 2026-12-05): no dark mode on the site */
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -95,11 +77,10 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 8
 .links{display:flex;gap:6px;background:var(--sheet);padding:5px;border-radius:999px}
 .links a{padding:9px 16px;border-radius:999px;font-weight:600;font-size:.93rem;color:var(--muted);transition:color .2s,background .2s}
 .links a:hover{color:var(--ink);background:var(--soft)}
+.links a.guide{color:var(--ink);background:var(--soft)}
+.guide-m{display:none}
 .nav-cta{display:flex;gap:8px;align-items:center}
 .lang{width:auto;padding:0 16px;border-radius:999px;font-weight:700;font-size:.9rem}
-.theme .moon{display:none}
-:root[data-theme="dark"] .theme .sun{display:none}:root[data-theme="dark"] .theme .moon{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:none}:root:not([data-theme="light"]) .theme .moon{display:block}}
 
 /* hero */
 .hero{padding:40px 0 80px}
@@ -237,6 +218,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
   .hero{padding-top:20px}
   .stage{max-width:520px;width:100%;margin:20px auto 0}
   .links{display:none}
+  .guide-m{display:inline-flex}
   .feats{grid-template-columns:1fr 1fr}
   .show{grid-template-columns:1fr;padding:40px 28px 0}
   .show.flip .show-text{order:0}
@@ -294,9 +276,10 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
       <a href="#features" data-t="nav_feat">יכולות</a>
       <a href="#privacy" data-t="nav_priv">פרטיות</a>
       <a href="#faq" data-t="nav_faq">שאלות נפוצות</a>
+      <a class="guide" href="guide.html" data-t="nav_guide">מדריך למשתמש</a>
     </nav>
     <div class="nav-cta">
-      <button class="ib theme" id="theme" type="button" aria-label="Dark mode"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-line btn-sm guide-m" href="guide.html" data-t="nav_guide_s">מדריך</a>
       <button class="ib lang" id="lang" type="button" aria-label="Language">English</button>
       <a class="btn btn-dark btn-sm" href="#download" data-t="nav_cta">להורדה</a>
     </div>
@@ -493,6 +476,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
         <details><summary data-t="q6">באיזה מכשירים זה עובד?</summary><p data-t="a6">SyncGo יוצאת קודם ל-Android ב-Google Play, ומיד אחר כך ל-iPhone ב-App Store.</p></details>
         <details><summary data-t="q7">איך מוחקים את החשבון?</summary><p data-t="a7" data-html>בהגדרות ואזור אישי, תחת ניהול חשבון. כל הפרטים בעמוד <a href="delete-account.html">מחיקת חשבון</a>.</p></details>
         <details><summary data-t="q8">זה עובד בלי קליטה?</summary><p data-t="a8">אפשר לצפות בכל מה שכבר נפתח בטלפון: מסלול, הוצאות, ציוד וקניות. כדי להוסיף או לשנות צריך חיבור, והאפליקציה מראה מתי הנתונים עודכנו לאחרונה.</p></details>
+        <details><summary data-t="q10">איך עושים את כל השאר?</summary><p data-t="a10" data-html>במדריך למשתמש יש הסבר צעד אחרי צעד על כל מה שיש באפליקציה, עם המסכים עצמם. <a href="guide.html">למדריך המלא</a></p></details>
         <details><summary data-t="q9">אפשר לקבל סיכום של כל האירוע?</summary><p data-t="a9">כן. במסך האירוע לוחצים על "סיכום האירוע (PDF)" ומקבלים מסמך מעוצב עם המסלול, ההוצאות, מי מעביר למי, הציוד והקניות, מוכן לשליחה בוואטסאפ או במייל.</p></details>
       </div>
     </div>
@@ -525,12 +509,13 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
       <a href="terms.html" data-t="terms">תנאי שימוש</a>
       <a href="delete-account.html" data-t="del">מחיקת חשבון</a>
       <a href="contact.html" data-t="contact">צור קשר</a>
+      <a href="guide.html" data-t="nav_guide">מדריך למשתמש</a>
       <a href="mailto:support@syncgo.app">support@syncgo.app</a>
     </nav>
     <span>© <span id="yr">2026</span> SyncGo</span>
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261127m"></script>
+<script src="assets/js/site.js?v=20261205"></script>
 </body>
 </html>

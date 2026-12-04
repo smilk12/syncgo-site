@@ -1,7 +1,7 @@
 // Landing page script (language switch, FAQ, effects). External file so the CSP needs no 'unsafe-inline'.
 const T = {
  en:{
-  nav_how:'How it works',nav_feat:'Features',nav_priv:'Privacy',nav_faq:'FAQ',nav_cta:'Get the app',
+  nav_how:'How it works',nav_feat:'Features',nav_priv:'Privacy',nav_faq:'FAQ',nav_cta:'Get the app',nav_guide:'User guide',nav_guide_s:'Guide',q10:'How do I do everything else?',a10:'The user guide explains everything in the app step by step, with the real screens. <a href="guide.html">Open the full guide</a>',
   h_eyebrow:'For trips, events and everything you do together',
   h1:'The whole group,<br><em>on one route.</em>',
   h_sub:'Who owes whom, what\'s the plan and who brings what. SyncGo keeps the whole trip in one app that syncs in real time for everyone: no spreadsheets, no arguments about money.',
@@ -46,13 +46,10 @@ const T = {
 const root = document.documentElement;
 root.classList.add('js-on');   // sections fade in on scroll only when this script runs; without it everything stays visible
 
-// Dark mode: follows the system until the visitor picks one (the moon/sun button); the screenshots follow it too
-function isDark(){ const t = root.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+// The site is light only (2026-12-05): screenshots follow the language
 function shots(){
-  const s = isDark() ? '-dark' : '';
-  document.querySelectorAll('img[data-shot]').forEach(img => { img.src = 'assets/img/screens/' + root.lang + s + '/' + img.dataset.shot + '.webp'; });
+  document.querySelectorAll('img[data-shot]').forEach(img => { img.src = 'assets/img/screens/' + root.lang + '/' + img.dataset.shot + '.webp'; });
 }
-try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') root.dataset.theme = t; } catch(e){}
 const HE = {};
 document.querySelectorAll('[data-t]').forEach(el => { HE[el.dataset.t] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });
 document.querySelectorAll('[data-ta]').forEach(el => { HE[el.dataset.ta] = el.alt; });
@@ -91,12 +88,6 @@ let start = null;
 try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch(e){}
 if (start !== 'he' && start !== 'en') start = (navigator.language || '').startsWith('he') ? 'he' : 'en';
 if (start !== 'he') setLang(start); else shots();
-document.getElementById('theme').onclick = () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch(e){}
-  shots();
-};
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', shots);
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 
