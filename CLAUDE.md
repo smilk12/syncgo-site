@@ -10,6 +10,10 @@ Static HTML on Cloudflare Pages (auto-deploys from GitHub `smilk12/syncgo-site` 
   `assets/*` is cached for a day: when a JS/CSS file changes, bump its `?v=YYYYMMDD` in every page that loads it.
   Launch video: `assets/video/syncgo-{he,en}.mp4` (+ `-poster.webp`), 1920×1080, ~40 s with narration + music (the `-music` cuts), from `docs/design/video-2026-11/`;
   `site.js` swaps it with the language. When a video is re-rendered, bump its `?v=` in `index.html` and `site.js`.
+  Videos must be "faststart" (moov before mdat): a new render → `ffmpeg -movflags +faststart` (or the scratch script
+  used 2026-12-05). Seeking works through `functions/assets/video/[[path]].js` (Pages Function: answers Range
+  requests with 206; Pages static assets don't). Check after a push:
+  `curl -sI -H "Range: bytes=0-99" https://syncgo.app/assets/video/syncgo-he.mp4` → `206` + `content-range`.
 - Needed for the stores: `privacy.html`, `terms.html`, `delete-account.html` (linked from index but missing).
   Each needs he + en versions (or a language switch), and it must match the app's actual data behavior.
 - Contact: support@syncgo.app.

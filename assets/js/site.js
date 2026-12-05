@@ -64,7 +64,7 @@ function video(){
   const base = 'assets/video/syncgo-' + root.lang;
   promo.dataset.l = root.lang;
   promo.poster = base + '-poster.webp?v=20261127';
-  promo.querySelector('source').src = base + '.mp4?v=20261127m';
+  promo.querySelector('source').src = base + '.mp4?v=20261205';
   promo.setAttribute('aria-label', T[root.lang].vid_alt);
   promo.load();
 }
