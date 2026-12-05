@@ -1,0 +1,15 @@
+// syncgo.app runs as a Cloudflare Worker with static assets (Workers Builds runs `npx wrangler deploy` on every push).
+// Before 2026-12-05 there was no config file and wrangler configured the project by itself. This file keeps that
+// behaviour (the whole repo root is the site; .assetsignore keeps internal files out) and adds one thing: requests
+// for /assets/video/* go through worker/index.js first, so the launch video can be seeked (Range → 206).
+// The name must stay "syncgo-site": it is the Worker that holds the syncgo.app routes (set in the dashboard).
+{
+  "name": "syncgo-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/video/*"]
+  }
+}

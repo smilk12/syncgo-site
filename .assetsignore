@@ -1,0 +1,10 @@
+# Files in the repo that are not part of the public site (wrangler uploads the repo root as static assets)
+.git
+.gitignore
+.assetsignore
+.DS_Store
+**/.DS_Store
+CLAUDE.md
+wrangler.jsonc
+worker
+node_modules
