@@ -52,6 +52,7 @@ textarea{min-height:150px;resize:vertical}
 .join .card{text-align:start;font-size:.95rem}
 .join .card ol{margin:.4em 0;padding-inline-start:1.2em}
 .join p{color:var(--muted)}
+.join .ghost + .ghost{margin-top:10px}
 .bad{display:none}body.invalid .ok{display:none}body.invalid .bad{display:block}
 
 footer{color:var(--muted);font-size:.9rem}
