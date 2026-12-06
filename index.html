@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SyncGo · כל הקבוצה, באותו מסלול</title>
-<meta name="description" content="SyncGo: תכנון טיולים ואירועים קבוצתיים וחלוקת הוצאות. מי חייב למי, מסלול, ציוד ואלבום משותף, מסונכרן בזמן אמת.">
+<meta name="description" content="SyncGo: תכנון טיולים, מסיבות, מנגלים ואירועים קבוצתיים וחלוקת הוצאות. מי חייב למי, חלוקה לפי משפחות, מסלול, ציוד ואלבום משותף, מסונכרן בזמן אמת.">
 <meta name="theme-color" content="#F5F3EF">
 <link rel="icon" href="assets/img/logo.png">
 <meta property="og:title" content="SyncGo · כל הקבוצה, באותו מסלול">
-<meta property="og:description" content="תכנון טיולים ואירועים קבוצתיים וחלוקת הוצאות, מסונכרן בזמן אמת.">
+<meta property="og:description" content="טיולים, מסיבות, מנגלים וספורט: תכנון קבוצתי וחלוקת הוצאות, מסונכרן בזמן אמת.">
 <meta property="og:image" content="https://syncgo.app/assets/img/logo.png">
 <meta property="og:url" content="https://syncgo.app/">
 <style>
@@ -121,11 +121,18 @@ section{padding:88px 0}
 
 /* steps: three pastel "event cards" joined by the route */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
-.step{border-radius:var(--r-card);padding:30px 28px 32px;position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.step{border-radius:var(--r-card);padding:196px 28px 32px;position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
 .step:nth-child(1){background:var(--h-tent)}.step:nth-child(2){background:var(--h-plane)}.step:nth-child(3){background:var(--h-cake)}
 .step img{position:absolute;top:18px;inset-inline-end:14px;width:150px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.1))}
 .step .num{position:absolute;top:26px;inset-inline-start:26px;width:46px;height:46px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-weight:800;display:grid;place-items:center;font-size:1.1rem}
 .step h3{font-size:1.6rem;margin-bottom:10px}
+/* event categories (2026-12-06): one pastel card per category, the app's objects */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{border-radius:var(--r-card);padding:150px 22px 26px;position:relative;min-height:250px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+.cat:nth-child(1){background:var(--h-plane)}.cat:nth-child(2){background:var(--h-cake)}.cat:nth-child(3){background:var(--h-tent)}.cat:nth-child(4){background:var(--h-umbrella)}
+.cat img{position:absolute;top:14px;inset-inline-end:12px;width:118px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.1))}
+.cat h3{font-size:1.4rem;margin-bottom:8px}
+.cat p{color:color-mix(in srgb,var(--ink) 72%,transparent);font-size:.95rem;line-height:1.5}
 .step p{color:color-mix(in srgb,var(--ink) 72%,transparent)}
 
 /* features: hub rows inside a sheet */
@@ -220,6 +227,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
   .links{display:none}
   .guide-m{display:inline-flex}
   .feats{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:1fr 1fr}
   .show{grid-template-columns:1fr;padding:40px 28px 0}
   .show.flip .show-text{order:0}
   .show-text{padding-bottom:12px}
@@ -230,7 +238,9 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
 @media (max-width:700px){
   body{font-size:16px}
   .steps,.feats{grid-template-columns:1fr}
-  .step{min-height:270px}.step img{width:120px}
+  .step{min-height:0;padding-top:160px}.step img{width:120px}
+  .cat{min-height:0;padding:18px 18px 22px}.cat img{position:static;width:84px;margin-bottom:6px}
+  .cat h3{font-size:1.25rem}
   section{padding:64px 0}
   .float{display:none}
   .nav-cta .btn-dark{display:none}
@@ -261,6 +271,8 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -293,7 +305,7 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
       <div class="rv">
         <span class="eyebrow"><i></i><span data-t="h_eyebrow">לטיולים, אירועים וכל מה שעושים ביחד</span></span>
         <h1 data-t="h1" data-html>כל הקבוצה,<br><em>באותו מסלול.</em></h1>
-        <p class="lead" data-t="h_sub">מי חייב למי, מה המסלול ומי מביא מה. SyncGo מרכזת את כל הטיול באפליקציה אחת שמסתנכרנת בזמן אמת אצל כולם, בלי אקסלים ובלי ריבים על חשבונות.</p>
+        <p class="lead" data-t="h_sub">מי חייב למי, מה המסלול ומי מביא מה. טיול, מסיבה, מנגל או ספורט: SyncGo מרכזת את כל האירוע באפליקציה אחת שמסתנכרנת בזמן אמת אצל כולם, בלי אקסלים ובלי ריבים על חשבונות.</p>
         <div class="cta-row">
           <a class="btn btn-dark" href="#download"><span data-t="h_cta">אני רוצה לנסות</span><svg class="i flipx"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-line" href="#how" data-t="h_cta2">איך זה עובד?</a>
@@ -340,9 +352,26 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
         <p class="lead" data-t="how_p">לא צריך להסביר לאף אחד איך משתמשים. פותחים, מזמינים ומתחילים.</p>
       </div>
       <div class="steps">
-        <div class="step rv"><span class="num">1</span><img src="assets/img/objects/tent.webp" alt="" width="400" height="400"><h3 data-t="s1t">פותחים אירוע</h3><p data-t="s1d">טיול, חופשה, מסיבה או דירה משותפת. נותנים שם, תאריכים ומטבע, וזהו.</p></div>
+        <div class="step rv"><span class="num">1</span><img src="assets/img/objects/tent.webp" alt="" width="400" height="400"><h3 data-t="s1t">פותחים אירוע</h3><p data-t="s1d">טיול, מסיבה, מנגל או ספורט. בוחרים סוג, נותנים שם, תאריכים ומטבע, וזהו.</p></div>
         <div class="step rv"><span class="num">2</span><img src="assets/img/objects/phone.webp" alt="" width="400" height="400"><h3 data-t="s2t">מזמינים את החבר׳ה</h3><p data-t="s2d">בוחרים חברים מאנשי הקשר או שולחים קישור הזמנה. מי שמצטרף רואה מיד את אותה תמונה מעודכנת כמו כולם.</p></div>
         <div class="step rv"><span class="num">3</span><img src="assets/img/objects/umbrella.webp" alt="" width="400" height="400"><h3 data-t="s3t">רושמים ונהנים</h3><p data-t="s3d">כל אחד מוסיף הוצאות, פעילויות וציוד. האפליקציה מחשבת מי חייב למי, ובסוף סוגרים חשבון בלחיצה.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT TYPES (2026-12-06): the app's 4 categories -->
+  <section id="events" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center rv">
+        <span class="eyebrow"><i></i><span data-t="ev_eb">לכל אירוע</span></span>
+        <h2 data-t="ev_h">טיול, מסיבה, מנגל או ספורט</h2>
+        <p class="lead" data-t="ev_p">בוחרים סוג אירוע, והוא מתחיל עם הכלים שמתאימים לו. כלי שלא צריך? מי שמארגן מכבה אותו לכולם.</p>
+      </div>
+      <div class="cats">
+        <div class="cat rv"><img src="assets/img/objects/plane.webp" alt="" width="400" height="400"><h3 data-t="ev1t">טיולים</h3><p data-t="ev1d">טיול בארץ, טיסה לחו״ל, סקי וירח דבש.</p></div>
+        <div class="cat rv"><img src="assets/img/objects/cake.webp" alt="" width="400" height="400"><h3 data-t="ev2t">מסיבות</h3><p data-t="ev2d">יום הולדת, חתונה, מסיבת רווקים ורווקות, חג ואירוע חברה.</p></div>
+        <div class="cat rv"><img src="assets/img/objects/grill.webp" alt="" width="400" height="400"><h3 data-t="ev3t">יוצאים</h3><p data-t="ev3d">מנגל, פיקניק ומפגש חברים.</p></div>
+        <div class="cat rv"><img src="assets/img/objects/soccer.webp" alt="" width="400" height="400"><h3 data-t="ev4t">ספורט</h3><p data-t="ev4d">כדורגל, כדורסל ויום ספורט.</p></div>
       </div>
     </div>
   </section>
@@ -357,14 +386,17 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
       </div>
       <div class="sheet rv"><div class="feats">
         <div class="feat"><span class="tile t-exp"><svg class="i"><use href="#i-coin"/></svg></span><div><h3 data-t="ft1">חלוקת הוצאות</h3><p data-t="fd1">שווה בשווה, רק בין חלק מהמשתתפים או בסכומים ידניים. המאזן מתעדכן לבד.</p></div></div>
-        <div class="feat"><span class="tile t-exp"><svg class="i"><use href="#i-swap"/></svg></span><div><h3 data-t="ft2">מי חייב למי</h3><p data-t="fd2">האפליקציה מצמצמת את מספר ההעברות למינימום, ואפשר לסגור חוב בלחיצה דרך Bit.</p></div></div>
+        <div class="feat"><span class="tile t-exp"><svg class="i"><use href="#i-swap"/></svg></span><div><h3 data-t="ft2">מי חייב למי</h3><p data-t="fd2">האפליקציה מצמצמת את מספר ההעברות למינימום, ואפשר לסגור חוב בלחיצה דרך Bit או PayBox.</p></div></div>
         <div class="feat"><span class="tile t-mem"><svg class="i"><use href="#i-globe"/></svg></span><div><h3 data-t="ft3">כמה מטבעות</h3><p data-t="fd3">משלמים באירו ומתחשבנים בשקלים. ההמרה נעשית לפי שער עדכני, ויש גם מחשבון המרה מהיר.</p></div></div>
-        <div class="feat"><span class="tile t-route"><svg class="i"><use href="#i-map"/></svg></span><div><h3 data-t="ft4">מסלול ולוח זמנים</h3><p data-t="fd4">פעילויות לפי ימים ושעות, ניווט מהיר לכל נקודה, וכל אחד מסמן אם הוא מגיע.</p></div></div>
+        <div class="feat"><span class="tile t-route"><svg class="i"><use href="#i-map"/></svg></span><div><h3 data-t="ft4">מסלול ולוח זמנים</h3><p data-t="fd4">פעילויות לפי ימים ושעות, ניווט ב-Waze או ב-Google Maps לכל נקודה, וכל אחד מסמן אם הוא מגיע.</p></div></div>
         <div class="feat"><span class="tile t-gear"><svg class="i"><use href="#i-bag"/></svg></span><div><h3 data-t="ft5">ציוד וקניות</h3><p data-t="fd5">רשימה משותפת עם צבע לכל אחד (ואפשר לבחור את הצבע שלך): מי מביא ומי קונה מה, לחיצה על "אני אקנה" ותצוגה של מה שלי. קנייה שבוצעה נרשמת כהוצאה בלחיצה.</p></div></div>
         <div class="feat"><span class="tile t-album"><svg class="i"><use href="#i-zap"/></svg></span><div><h3 data-t="ft6">סנכרון בזמן אמת</h3><p data-t="fd6">כל שינוי מופיע מיד אצל כולם, עם התראות על מה שחשוב.</p></div></div>
         <div class="feat"><span class="tile t-pdf"><svg class="i"><use href="#i-doc"/></svg></span><div><h3 data-t="ft7">סיכום האירוע ב-PDF</h3><p data-t="fd7">מסלול, הוצאות, מי מעביר למי, ציוד וקניות במסמך אחד מעוצב. נשלח לקבוצה בלחיצה, גם באמצע הטיול.</p></div></div>
         <div class="feat"><span class="tile t-route"><svg class="i"><use href="#i-copy"/></svg></span><div><h3 data-t="ft8">יוצאים שוב? מעתיקים</h3><p data-t="fd8">מעתיקים מסלול, ציוד וקניות מאירוע קודם מאותו סוג (בארץ או בחו״ל), בלי להקליד הכל מחדש.</p></div></div>
         <div class="feat"><span class="tile t-mem"><svg class="i"><use href="#i-wifioff"/></svg></span><div><h3 data-t="ft9">צפייה גם בלי קליטה</h3><p data-t="fd9">בשטח, בלי קליטה, ממשיכים לצפות במה שנשמר בטלפון. שינויים נעשים כשחוזר החיבור.</p></div></div>
+        <div class="feat"><span class="tile t-mem"><svg class="i"><use href="#i-users"/></svg></span><div><h3 data-t="ft10">חלוקה לפי משפחות</h3><p data-t="fd10">טיול משפחות? כל משפחה משלמת לפי מספר האנשים שבה, וילד יכול להיחשב כחצי. ויין שרק המבוגרים שתו? מחלקים בלי הילדים.</p></div></div>
+        <div class="feat"><span class="tile t-exp"><svg class="i"><use href="#i-bell"/></svg></span><div><h3 data-t="ft11">תזכורת ושיתוף לקבוצה</h3><p data-t="fd11">תזכורת בלחיצה למי שעוד לא העביר, בלי שיחה לא נעימה. ו"מי חייב למי" נשלח לקבוצת הוואטסאפ בלחיצה, גם למי שעוד לא התקין.</p></div></div>
+        <div class="feat"><span class="tile t-gear"><svg class="i"><use href="#i-leaf"/></svg></span><div><h3 data-t="ft12">תזונה ואלרגיות</h3><p data-t="fd12">כל משפחה מסמנת צמחוני, טבעוני, כשר או אלרגיות, ומי שמארגן את האוכל רואה הכל במקום אחד.</p></div></div>
       </div></div>
     </div>
   </section>
@@ -472,7 +504,9 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
         <details><summary data-t="q2">כל המשתתפים צריכים להתקין את האפליקציה?</summary><p data-t="a2">כדי לראות את האירוע, להוסיף הוצאות ולקבל עדכונים, כן. ההרשמה לוקחת פחות מדקה עם Google, עם Apple או עם קוד שנשלח למייל.</p></details>
         <details><summary data-t="q3">איך מחושב מי חייב למי?</summary><p data-t="a3">כל הוצאה מתחלקת לפי מה שבחרתם: שווה בשווה, בין חלק מהמשתתפים או בסכומים ידניים. האפליקציה מחשבת את המאזן של כל אחד ומציעה את מספר ההעברות הקטן ביותר שסוגר את כל החובות.</p></details>
         <details><summary data-t="q4">אפשר לרשום הוצאות במטבע זר?</summary><p data-t="a4">כן. בוחרים מטבע מקומי ליעד ומטבע להתחשבנות, וההמרה נעשית לפי שער עדכני.</p></details>
-        <details><summary data-t="q5">האפליקציה מעבירה כסף?</summary><p data-t="a5">לא. SyncGo מחשבת ומראה מי צריך להעביר למי. את ההעברה עצמה עושים באפליקציית תשלומים כמו Bit, ומסמנים באפליקציה שהחוב נסגר.</p></details>
+        <details><summary data-t="q5">האפליקציה מעבירה כסף?</summary><p data-t="a5">לא. SyncGo מחשבת ומראה מי צריך להעביר למי. את ההעברה עצמה עושים באפליקציית תשלומים כמו Bit או PayBox, ומסמנים באפליקציה שהחוב נסגר.</p></details>
+        <details><summary data-t="q11">אפשר לחלק הוצאות לפי משפחות?</summary><p data-t="a11">כן. מפעילים "חלוקה לפי משפחות" בהגדרות האירוע, וכל אחד מסמן מי מגיע איתו. כל הוצאה מתחלקת לפי מספר האנשים בכל משפחה, ילד נחשב כחלק ממבוגר (למשל חצי), ואפשר לחלק הוצאה מסוימת בלי הילדים.</p></details>
+        <details><summary data-t="q12">איך מזכירים למישהו להעביר כסף בלי להיות לא נעים?</summary><p data-t="a12">ליד כל חוב שמגיע לך יש כפתור תזכורת. מי שחייב מקבל התראה עם הסכום, ואפשר להזכיר פעם ביום. אפשר גם לשתף לקבוצה בוואטסאפ את רשימת "מי חייב למי" בלחיצה.</p></details>
         <details><summary data-t="q6">באיזה מכשירים זה עובד?</summary><p data-t="a6">גם ב-Android וגם ב-iPhone. מורידים מ-Google Play או מ-App Store, וכולם באותו אירוע, לא משנה איזה טלפון יש להם.</p></details>
         <details><summary data-t="q7">איך מוחקים את החשבון?</summary><p data-t="a7" data-html>בהגדרות ואזור אישי, תחת ניהול חשבון. כל הפרטים בעמוד <a href="delete-account.html">מחיקת חשבון</a>.</p></details>
         <details><summary data-t="q8">זה עובד בלי קליטה?</summary><p data-t="a8">אפשר לצפות בכל מה שכבר נפתח בטלפון: מסלול, הוצאות, ציוד וקניות. כדי להוסיף או לשנות צריך חיבור, והאפליקציה מראה מתי הנתונים עודכנו לאחרונה.</p></details>
@@ -516,6 +550,6 @@ footer{padding:36px 0 56px;color:var(--muted);font-size:.93rem}
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261205c"></script>
+<script src="assets/js/site.js?v=20261206b"></script>
 </body>
 </html>

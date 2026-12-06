@@ -193,11 +193,12 @@
             <p>לוחצים על כרטיס כדי להיכנס לכלי. בתפריט <b class="ui">⋯</b> שבראש המסך יש:</p>
             <ul class="dots">
               <li><b class="ui">עריכת האירוע</b>: שם, תאריכים, סוג, מטבעות ומשתתפים.</li>
-              <li><b class="ui">כלים באירוע</b>: אילו כלים מופיעים. רק ליוצר האירוע.</li>
+              <li><b class="ui">כלים באירוע</b>: אילו כלים מופיעים. רק למי שמנהל את האירוע.</li>
               <li><b class="ui">התראות</b>: על מה האירוע הזה ישלח לכם התראות (פרק 17).</li>
               <li><b class="ui">סיכום PDF</b>: כל האירוע במסמך אחד (פרק 16).</li>
-              <li><b class="ui">עזיבת האירוע</b>: ההוצאות שלכם נשארות, כדי שהחשבון של האחרים לא ישתנה.</li>
+              <li><b class="ui">עזיבת האירוע</b>: ההוצאות שלכם נשארות, כדי שהחשבון של האחרים לא ישתנה. מי שמנהל את האירוע בוחר לפני העזיבה מי ינהל אותו אחריו.</li>
             </ul>
+            <p><b>מי מנהל את האירוע:</b> מי שיצר אותו. רק הוא מסיר משתתפים, בוחר כלים ויכול למחוק את האירוע לכולם; כל השאר יכולים לעזוב בעצמם. ברשימת המשתתפים, בתפריט <b class="ui">⋯</b> ליד משתתף, יש <b class="ui">העברת הניהול</b>. מי שהוסר מאירוע, או שהאירוע שלו נמחק, מקבל על כך התראה.</p>
             <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>כל שינוי שמישהו עושה מופיע אצל כולם מיד, בלי לרענן.</div></div>
           </div>
           <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/he/02-trip-hub.webp" width="600" height="1200" alt="מסך האירוע עם כרטיסי הכלים" loading="lazy"></div></div><figcaption>מסך האירוע</figcaption></figure>
@@ -240,9 +241,13 @@
         <ol class="steps">
           <li>ליד חוב שלכם לוחצים <b class="ui">שילמתי</b>. ליד חוב שמגיע לכם לוחצים <b class="ui">קיבלתי</b>.</li>
           <li>כותבים <b class="ui">כמה הועבר?</b> אפשר לרשום גם העברה חלקית.</li>
-          <li>בישראל אפשר ללחוץ <b class="ui">פתיחה ב-Bit</b>, להעביר שם, ולחזור לסמן שהתשלום בוצע.</li>
+          <li>בישראל אפשר ללחוץ <b class="ui">פתיחה ב-Bit</b> או <b class="ui">פתיחה ב-PayBox</b>: מספר המקבל מועתק, מעבירים שם וחוזרים לסמן שהתשלום בוצע.</li>
         </ol>
-        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>SyncGo לא מעבירה כסף. הרישום רק מעדכן את המאזנים אחרי שההעברה נעשתה בפועל (ב-Bit, בהעברה בנקאית או במזומן). תשלום שנרשם בטעות אפשר לבטל, והמאזנים יחזרו למצב שלפניו.</div></div>
+        <ul class="dots">
+          <li><b class="ui">🔔 תזכורת</b>: ליד חוב שמגיע לכם. מי שחייב מקבל התראה עם הסכום. אפשר להזכיר פעם ביום.</li>
+          <li><b class="ui">שיתוף מי חייב למי</b>: שולח לקבוצת הוואטסאפ (או לכל אפליקציה) הודעה עם כל ההעברות וקישור לאירוע, גם למי שעוד לא התקין.</li>
+        </ul>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>SyncGo לא מעבירה כסף. הרישום רק מעדכן את המאזנים אחרי שההעברה נעשתה בפועל (ב-Bit, ב-PayBox, בהעברה בנקאית או במזומן). תשלום שנרשם בטעות אפשר לבטל, והמאזנים יחזרו למצב שלפניו.</div></div>
       </section>
 
       <!-- 9 -->
@@ -589,11 +594,12 @@
             <p>Tap a card to open a tool. The <b class="ui">⋯</b> menu at the top has:</p>
             <ul class="dots">
               <li><b class="ui">Edit event</b>: name, dates, type, currencies and participants.</li>
-              <li><b class="ui">Event tools</b>: which tools show. For the event's creator only.</li>
+              <li><b class="ui">Event tools</b>: which tools show. For the event's organizer only.</li>
               <li><b class="ui">Notifications</b>: what this event notifies you about (chapter 17).</li>
               <li><b class="ui">PDF summary</b>: the whole event in one document (chapter 16).</li>
-              <li><b class="ui">Leave the event</b>: your expenses stay, so the others' balances don't change.</li>
+              <li><b class="ui">Leave the event</b>: your expenses stay, so the others' balances don't change. The organizer picks who takes over before leaving.</li>
             </ul>
+            <p><b>Who organizes the event:</b> whoever created it. Only they remove people, choose tools and can delete the event for everyone; everyone else can leave on their own. In the participants list, the <b class="ui">⋯</b> menu next to someone has <b class="ui">Make organizer</b>. Anyone removed from an event, or whose event was deleted, gets a notification about it.</p>
             <div class="tip blue"><svg class="i"><use href="#i-bulb"/></svg><div>Every change anyone makes shows up for everyone instantly, with no refresh.</div></div>
           </div>
           <figure><div class="phone"><div class="screen"><img src="/assets/img/screens/en/02-trip-hub.webp" width="600" height="1200" alt="The event screen with its tool cards" loading="lazy"></div></div><figcaption>Event screen</figcaption></figure>
@@ -634,9 +640,13 @@
         <ol class="steps">
           <li>Next to a debt of yours, tap <b class="ui">I paid</b>. Next to money you're owed, tap <b class="ui">Received</b>.</li>
           <li>Enter how much was transferred. A partial payment is fine too.</li>
-          <li>In Israel you can tap <b class="ui">Open in Bit</b>, pay there, and come back to mark it as paid.</li>
+          <li>In Israel you can tap <b class="ui">Open in Bit</b> or <b class="ui">Open in PayBox</b>: the payee's number is copied, you pay there and come back to mark it as paid.</li>
         </ol>
-        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>SyncGo doesn't move money. Marking a payment only updates the balances after the money was actually sent (by Bit, bank transfer or cash). A payment marked by mistake can be cancelled, and the balances go back to how they were.</div></div>
+        <ul class="dots">
+          <li><b class="ui">🔔 Remind</b>: next to a debt owed to you. The person who owes gets a notification with the amount. You can remind once a day.</li>
+          <li><b class="ui">Share who owes whom</b>: sends the WhatsApp group (or any app) a message with every transfer and a link to the event, even to people who haven't installed it.</li>
+        </ul>
+        <div class="tip"><svg class="i"><use href="#i-bulb"/></svg><div>SyncGo doesn't move money. Marking a payment only updates the balances after the money was actually sent (by Bit, PayBox, bank transfer or cash). A payment marked by mistake can be cancelled, and the balances go back to how they were.</div></div>
       </section>
 
       <section class="g" id="en-family">
