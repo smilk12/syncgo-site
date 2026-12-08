@@ -129,3 +129,4 @@ table.mini td:not(:first-child),table.mini th:not(:first-child){text-align:cente
   .shots .phone{max-width:160px}
   .tile{width:48px;height:48px;border-radius:16px}
 }
+@media (max-width:480px){table.mini td,table.mini th{padding:8px 6px}}
